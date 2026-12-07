@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nedaa Mekky · Portfolio</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Dancing+Script:wght@600;700&family=Kalam:wght@300;400;700&family=Orbitron:wght@600;800;900&family=Space+Mono:wght@700&family=Nunito:wght@400;600;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, curious teacher who codes; galaxy of ideas
+   IDEA: a sunny hill where a lesson is happening outdoors; then a folder cabinet, a keychain, an exercise notebook
+   PICTURE: illustrated meadow scene with a laptop of code, books, a paper plane, a kite
+   COLOUR and TYPE: sky blue + meadow green fields, berry folders, mustard accent; Archivo Black titles, Nunito body, Caveat handwriting
+   LAYOUT: full-bleed scenes, centred big titles, cards that behave like real objects */
+:root{color-scheme:dark;--sky1:#070a24;--sky2:#2a1462;--grass:#120b33;--ink:#e9ecff;--paper:#fbf6ea;--paperInk:#3a3226;--berry:#ff4d9d;--teal:#6d4aff;--mustard:#ffd166;--cyan:#22d3ee;--glass:rgba(22,20,64,.55);--bg:#070a1f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:radial-gradient(ellipse at 20% 0%,#24104f 0,transparent 55%),radial-gradient(ellipse at 90% 40%,#0b2a52 0,transparent 50%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+h1,h2{font-family:Orbitron,"Archivo Black",sans-serif;font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
+.hand{font-family:Caveat,cursive}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
+.note{font-size:13px;opacity:.75}
+.stk{display:block;background:#fff;padding:8px;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.16);max-width:100%;height:auto}
+.stk.tilt{transform:rotate(-3deg)}.stk.tilt2{transform:rotate(4deg)}
+#mind{padding-bottom:clamp(60px,16vw,240px)}
+#work{padding-bottom:clamp(60px,15vw,230px)}
+.dst{position:absolute;z-index:4;height:auto;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+.dst.fl{animation:dfloat 6s ease-in-out infinite}.dst.fl2{animation:dfloat 7s ease-in-out -2s infinite}
+@keyframes dfloat{50%{translate:0 -10px}}
+.orbit{animation:orbit 18s linear infinite}
+@keyframes orbit{0%{transform:rotate(0) translateX(150px) rotate(0)}100%{transform:rotate(360deg) translateX(150px) rotate(-360deg)}}
+.bub{position:absolute;z-index:5;background:#fff;color:#5b21b6;border-radius:22px;padding:10px 16px;font:700 18px/1.35 "Kalam",cursive;box-shadow:0 0 0 3px #ffd6e3,0 10px 20px rgba(0,0,0,.3);text-align:center;pointer-events:none}
+.bub::after{content:"";position:absolute;left:-18px;bottom:-16px;width:16px;height:16px;background:#fff;border-radius:50%;box-shadow:0 0 0 3px #ffd6e3}
+.bub::before{content:"";position:absolute;left:-30px;bottom:-30px;width:9px;height:9px;background:#fff;border-radius:50%;box-shadow:0 0 0 3px #ffd6e3}
+.bub.tr::after{left:auto;right:-18px}.bub.tr::before{left:auto;right:-30px}
+.bub.ar{direction:rtl;font-family:"Kalam",Nunito,sans-serif}
+@media(max-width:760px){.dst.hm,.bub.hm{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<canvas id="stars" aria-hidden="true"></canvas>
+<style>
+.hero{position:relative;min-height:min(100svh,880px);background:radial-gradient(ellipse at 70% 20%,rgba(255,77,157,.28),transparent 45%),radial-gradient(ellipse at 20% 35%,rgba(109,74,255,.35),transparent 50%),radial-gradient(ellipse at 50% 90%,rgba(34,211,238,.18),transparent 55%);overflow:hidden;display:flex;flex-direction:column}
+.tag{position:absolute;top:18px;left:max(4vw,14px);max-width:calc(100% - 100px);z-index:3;background:var(--glass);backdrop-filter:blur(8px);border:1px solid rgba(139,233,253,.25);padding:8px 16px;border-radius:99px;font-weight:800;font-size:14px;color:#e9ecff}
+.hero h1{position:relative;z-index:2;margin:clamp(84px,13vh,130px) auto 0;padding:0 16px;text-align:center;font-weight:900;font-size:clamp(26px,4.6vw,58px);line-height:1.18;letter-spacing:.04em;max-width:960px;filter:drop-shadow(0 0 16px rgba(139,233,253,.55)) drop-shadow(0 0 30px rgba(255,77,157,.35))}
+.hero h1 span{display:block;background:linear-gradient(100deg,#8be9fd 0%,#c4b5fd 30%,#ffffff 50%,#ff9ccf 72%,#8be9fd 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 6s ease-in-out infinite}
+.hero h1 span+span{font-size:.8em}
+.hero h1 .cur{display:inline-block;width:.5em;height:.9em;margin-left:.15em;vertical-align:-.08em;background:#8be9fd;animation:blink 1s steps(1) infinite;-webkit-text-fill-color:initial}
+@keyframes blink{50%{opacity:0}}
+@keyframes shimmer{50%{background-position:100% 0}}
+.sub{position:relative;z-index:2;text-align:center;margin:12px 16px 0;color:#d9dcff;font-weight:700;font-size:clamp(15px,1.8vw,19px)}
+.sub code{font-family:"Space Mono",monospace;color:#8be9fd;font-size:.9em}
+.player{position:relative;z-index:3;margin:18px auto 0;display:flex;align-items:center;gap:12px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid rgba(139,233,253,.25);border-radius:99px;padding:8px 14px;box-shadow:0 0 30px rgba(109,74,255,.35)}
+.disc{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#8be9fd 0 18%,#0b0b1e 19% 30%,#2b2b4a 31% 34%,#0b0b1e 35% 100%);box-shadow:0 0 12px rgba(139,233,253,.4)}
+.player.on .disc{animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pmid{display:grid;justify-items:center;gap:4px;min-width:120px}
+.pmid small{font-family:"Space Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.04em;color:#c4b5fd}
+.bar{width:120px;height:4px;border-radius:4px;background:rgba(255,255,255,.15);overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8be9fd,#ff4d9d)}
+.play{width:40px;height:40px;border-radius:50%;border:0;background:linear-gradient(135deg,#6d4aff,#ff4d9d);color:#fff;display:grid;place-items:center}
+.scene{position:relative;flex:1;min-height:340px;margin-top:-30px}
+.scene svg{position:absolute;inset:auto 0 0 0;width:100%;height:100%}
+.ring{transform-origin:1010px 140px}
+.planet{animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.rocket{animation:fly 9s ease-in-out infinite}
+@keyframes fly{50%{transform:translate(30px,-18px) rotate(-4deg)}}
+.node{animation:pulse2 2.4s ease-in-out infinite}
+@keyframes pulse2{50%{opacity:.35}}
+.shoot{animation:shoot 7s linear infinite;opacity:0}
+@keyframes shoot{0%{transform:translate(0,0);opacity:0}3%{opacity:1}12%{transform:translate(-420px,220px);opacity:0}100%{opacity:0}}
+.holo{animation:holo 4s ease-in-out infinite}
+@keyframes holo{50%{opacity:.75}}
+.hot{position:absolute;z-index:4;width:48px;height:48px;border-radius:50%;border:0;background:transparent}
+.hot::after{content:"";position:absolute;inset:15px;border-radius:50%;background:#8be9fd;box-shadow:0 0 0 0 rgba(139,233,253,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 14px rgba(139,233,253,0)}}
+.bubble{position:absolute;z-index:5;max-width:230px;background:rgba(14,16,48,.92);border:1px solid rgba(139,233,253,.4);color:#e9ecff;border-radius:16px;padding:10px 14px;font-size:14px;font-weight:600;box-shadow:0 0 24px rgba(109,74,255,.4);opacity:0;transform:translateY(6px);pointer-events:none;transition:.25s}
+.bubble.show{opacity:1;transform:none}
+.hint{position:absolute;z-index:4;bottom:14px;left:50%;transform:translateX(-50%);color:#e9ecff;font-weight:700;font-size:14px;background:rgba(10,12,40,.6);padding:4px 12px;border-radius:99px;white-space:nowrap}
+.lap{position:absolute;z-index:3;left:50%;bottom:5%;width:clamp(230px,27vw,390px);transform:translateX(-46%);perspective:900px}
+.lap img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 2px rgba(255,255,255,.6)) drop-shadow(0 0 18px rgba(139,233,253,.55)) drop-shadow(0 0 42px rgba(196,181,253,.45)) drop-shadow(0 18px 24px rgba(0,0,0,.55));animation:lapfloat 6s ease-in-out infinite;transform-origin:50% 60%;transition:transform .4s}
+.lap:hover img{transform:rotateX(8deg) rotateY(-8deg) scale(1.04)}
+@keyframes lapfloat{50%{translate:0 -10px;rotate:-1deg}}
+.lapglow{position:absolute;left:8%;right:8%;bottom:-6%;height:22%;border-radius:50%;background:radial-gradient(closest-side,rgba(34,211,238,.6),transparent);filter:blur(6px);animation:lapglow 6s ease-in-out infinite}
+@keyframes lapglow{50%{opacity:.55;transform:scaleX(.9)}}
+.laptag{text-decoration:none;position:absolute;right:-4%;top:-10%;font:700 13px "Space Mono",monospace;color:#120a3a;background:linear-gradient(135deg,#8be9fd,#ffb3e1);padding:5px 10px;border-radius:8px;transform:rotate(6deg);box-shadow:0 0 0 2px #fff,0 6px 14px rgba(0,0,0,.35);white-space:nowrap}
+@media(max-width:600px){.lap{width:min(56vw,260px);bottom:9%;transform:translateX(-18%)}.laptag{font-size:11px;top:-16%}}
+.me{position:absolute;z-index:4;left:clamp(8px,17vw,260px);bottom:7%;width:clamp(120px,16vw,210px);border:0;padding:8px 8px 30px;background:#fff;border-radius:6px;transform:rotate(-5deg);box-shadow:0 0 0 2px rgba(139,233,253,.5),0 0 40px rgba(139,233,253,.35),0 14px 30px rgba(0,0,0,.5);transition:transform .3s}
+.me:hover{transform:rotate(-1deg) translateY(-6px)}
+.me img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 15%;border-radius:3px;background:#fff}
+.me span{position:absolute;left:0;right:0;bottom:4px;font-family:Caveat,cursive;font-size:20px;color:#3a3226}
+@media(max-width:600px){.me{left:4%;bottom:4%}.tag{font-size:12px;padding:6px 12px}}
+</style>
+<header class="hero" id="home">
+  <div class="tag">Ms. Nedaa Albayyouk · MOE Licensed IT Educator · ICT &amp; AP Computer Science</div>
+  <h1><span>Where curious minds</span><span>learn to code<i class="cur" aria-hidden="true"></i></span></h1>
+  <p class="sub">Preparing students for the digital future <code>// code · AI · creativity</code></p>
+  <div class="player" id="player">
+    <div class="disc" aria-hidden="true"></div>
+    <div class="pmid"><small>LO-FI IN ORBIT</small><div class="bar"><i id="pbar"></i></div></div>
+    <button class="play" id="playBtn" aria-label="Play soft background music">
+      <svg width="16" height="16" viewBox="0 0 16 16" id="playIco"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg>
+    </button>
+    <div class="disc" aria-hidden="true"></div>
+  </div>
+  <div class="scene" id="scene">
+    <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="pl" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#ffb3e1"/><stop offset=".5" stop-color="#b14dff"/><stop offset="1" stop-color="#3a1580"/></radialGradient>
+        <radialGradient id="mn" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#e0f7ff"/><stop offset="1" stop-color="#5f7bd6"/></radialGradient>
+        <linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2a8a"/><stop offset="1" stop-color="#140c3a"/></linearGradient>
+        <linearGradient id="gr2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1d6e"/><stop offset="1" stop-color="#0d0828"/></linearGradient>
+        <linearGradient id="hl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#22d3ee" stop-opacity=".55"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient>
+        <linearGradient id="tr" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#ff4d9d" stop-opacity="0"/></linearGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="4"/></filter>
+        <g id="cr"><ellipse rx="22" ry="7" fill="#1a1050"/><ellipse rx="22" ry="7" cy="-2" fill="none" stroke="#5b47b8" stroke-width="2"/></g>
+      </defs>
+      <!-- shooting stars -->
+      <path class="shoot" d="M900 40 l60 -30" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      <path class="shoot" style="animation-delay:-3.5s" d="M600 20 l50 -25" stroke="#8be9fd" stroke-width="2" stroke-linecap="round"/>
+      <!-- ringed planet -->
+      <g class="planet">
+        <ellipse cx="1010" cy="140" rx="140" ry="28" fill="none" stroke="#ffd166" stroke-opacity=".5" stroke-width="10" transform="rotate(-14 1010 140)"/>
+        <circle cx="1010" cy="140" r="72" fill="url(#pl)"/>
+        <path d="M948 120 q60 -14 124 6 M944 150 q66 -10 130 8" stroke="#fff" stroke-opacity=".18" stroke-width="7" fill="none"/>
+        <path d="M870 160 a140 28 0 0 0 280 -40" transform="rotate(-14 1010 140)" fill="none" stroke="#ffd166" stroke-width="10" stroke-opacity=".8"/>
+      </g>
+      <!-- moon -->
+      <circle cx="170" cy="90" r="34" fill="url(#mn)"/><circle cx="160" cy="82" r="6" fill="#4a64c4" opacity=".5"/><circle cx="182" cy="102" r="4" fill="#4a64c4" opacity=".5"/>
+      <!-- rocket -->
+      <g class="rocket">
+        <path d="M250 205 L330 190" stroke="url(#tr)" stroke-width="10" stroke-linecap="round"/>
+        <g transform="translate(330 180) rotate(-20)">
+          <path d="M0 10 Q40 -10 70 10 Q40 30 0 10z" fill="#f4f6ff"/><circle cx="44" cy="10" r="7" fill="#22d3ee" stroke="#6d4aff" stroke-width="3"/>
+          <path d="M10 4 L-4 -10 L18 2z M10 16 L-4 30 L18 18z" fill="#ff4d9d"/>
+        </g>
+      </g>
+      <!-- binary drift -->
+      <g font-family="Space Mono, monospace" font-size="16" fill="#8be9fd" opacity=".35">
+        <text x="60" y="230">01001000 01101001</text><text x="860" y="300">{ ai: true }</text><text x="420" y="120">&lt;/&gt;</text><text x="740" y="80">print("hello, galaxy")</text>
+      </g>
+      <!-- far ridge + surface -->
+      <path d="M0 330 Q240 270 470 310 T900 290 T1200 300 V520 H0z" fill="url(#gr)" opacity=".85"/>
+      <path d="M0 380 Q300 320 620 360 T1200 345 V520 H0z" fill="url(#gr2)"/>
+      <path d="M0 380 Q300 320 620 360 T1200 345" stroke="#8be9fd" stroke-opacity=".5" stroke-width="2" fill="none"/>
+      <use href="#cr" x="120" y="450"/><use href="#cr" x="960" y="470" transform="scale(1)"/><use href="#cr" x="1100" y="410"/><use href="#cr" x="380" y="490"/>
+      <!-- crystals -->
+      <path d="M150 380 l12 -46 12 46z" fill="#22d3ee" opacity=".8"/><path d="M170 380 l9 -30 9 30z" fill="#c4b5fd"/><path d="M1060 392 l14 -52 14 52z" fill="#ff4d9d" opacity=".85"/><path d="M1084 392 l8 -28 8 28z" fill="#22d3ee"/>
+      <!-- hologram + neural net -->
+      <path class="holo" d="M590 300 L470 120 H780 L700 300z" fill="url(#hl)"/>
+      <g stroke="#8be9fd" stroke-opacity=".55" stroke-width="1.5">
+        <path d="M520 150 L600 135 M520 150 L600 175 M520 190 L600 135 M520 190 L600 175 M520 190 L600 215 M600 135 L690 160 M600 175 L690 160 M600 175 L690 200 M600 215 L690 200 M600 135 L690 200"/>
+      </g>
+      <g fill="#8be9fd"><circle class="node" cx="520" cy="150" r="7"/><circle class="node" style="animation-delay:-.6s" cx="520" cy="190" r="7"/><circle class="node" style="animation-delay:-1.2s" cx="600" cy="135" r="7" fill="#ff9ccf"/><circle class="node" style="animation-delay:-.3s" cx="600" cy="175" r="7" fill="#ff9ccf"/><circle class="node" style="animation-delay:-1.6s" cx="600" cy="215" r="7" fill="#ff9ccf"/><circle class="node" style="animation-delay:-.9s" cx="690" cy="160" r="7" fill="#ffd166"/><circle class="node" style="animation-delay:-2s" cx="690" cy="200" r="7" fill="#ffd166"/></g>
+      <!-- books -->
+      <rect x="790" y="420" width="96" height="18" rx="3" fill="#6d4aff"/><rect x="796" y="402" width="86" height="18" rx="3" fill="#ff4d9d"/><rect x="786" y="384" width="92" height="18" rx="3" fill="#22d3ee"/>
+      <path d="M800 393 h60 M806 411 h50" stroke="#fff" stroke-width="3" opacity=".7"/>
+      <!-- mug -->
+      <rect x="470" y="420" width="38" height="44" rx="6" fill="#f4f6ff"/><path d="M508 430 q16 4 0 22" stroke="#f4f6ff" stroke-width="6" fill="none"/><rect x="474" y="424" width="30" height="8" fill="#7a4b2a"/>
+      <path d="M482 410 q-6 -12 2 -22 M494 410 q-6 -12 2 -22" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/>
+    </svg>
+    <button class="hot" style="left:57%;bottom:22%" data-say="This is my real laptop! Every sticker is a little piece of my coding life: Ctrl + Z doesn't work in real life, Debugger Mode ON, and binary in pink." aria-label="My laptop"></button>
+    <button class="hot" style="left:49%;bottom:66%" data-say="A tiny neural network: I teach students how AI learns from data, and how to use it wisely." aria-label="Neural network"></button>
+    <button class="hot" style="left:69%;bottom:18%" data-say="Python, Scratch, HTML, CSS and micro:bit, grades 7 to 12." aria-label="Books"></button>
+    <button class="hot" style="left:29%;bottom:62%" data-say="3, 2, 1… launch! Every project-based unit is a mission." aria-label="Rocket"></button>
+    <button class="hot" style="left:83%;bottom:70%" data-say="Reach for the stars! Tap the compass for the menu." aria-label="Planet"></button>
+    <div class="lap" id="lap"><span class="lapglow" aria-hidden="true"></span><img src="img/laptop_real.webp" alt="Ms. Nedaa's real laptop, covered in coding stickers"><a class="laptag" href="#work">✦ my work →</a></div>
+    <button class="me hot-me" data-say="Hi, I'm Ms. Nedaa! 5 years of teaching ICT and programming in the UAE." aria-label="Photo of Nedaa"><img src="img/portrait.jpg" alt=""><span>Ms. Nedaa</span></button>
+    <div class="bubble" id="bubble"></div>
+    <div class="hint">Tap the glowing dots</div>
+    <div style="position:absolute;right:13%;top:6%;width:0;height:0;z-index:3" class="hm-wrap"><div class="orbit"><img class="dst " src="img/s_robot.webp" alt="" aria-hidden="true" style="position:relative;width:clamp(56px,6vw,84px);left:-40px;top:-40px"></div></div>
+    <img class="dst fl2 hm" src="img/s_point.webp" alt="" aria-hidden="true" style="right:2%;bottom:3%;width:clamp(110px,11vw,160px);rotate:-4deg">
+  </div>
+</header>
+
+<!-- ============ COMPASS MENU ============ -->
+<style>
+.compass{position:fixed;top:14px;right:14px;z-index:50;width:52px;height:52px;border-radius:50%;border:1px solid rgba(139,233,253,.35);background:var(--glass);backdrop-filter:blur(10px);box-shadow:0 6px 20px rgba(0,0,0,.15);display:grid;place-items:center;color:var(--ink)}
+.compass svg{transition:transform .5s}
+.compass[aria-expanded=true] svg{transform:rotate(225deg)}
+.menu{position:fixed;top:76px;right:14px;z-index:49;display:flex;gap:10px;opacity:0;transform:translateY(-10px) scale(.97);pointer-events:none;transition:.25s}
+.menu.open{opacity:1;transform:none;pointer-events:auto}
+.mcard{background:var(--paper);color:var(--paperInk);border-radius:18px;padding:18px 22px;box-shadow:0 18px 40px rgba(0,0,0,.2)}
+.mcard a{display:block;color:inherit;text-decoration:none;font-size:22px;font-weight:800;padding:4px 0}
+.mcard a:hover{color:var(--berry)}
+.mcard small{display:block;margin-top:10px;font-size:13px;opacity:.7}
+.mthanks{width:150px;display:grid;place-items:center;text-align:center;font-size:24px;line-height:1.1;transform:rotate(-3deg)}
+@media(max-width:520px){.mthanks{display:none}}
+</style>
+<button class="compass" id="compass" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+  <svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 4l3 9h-6z" fill="#a3173f"/><path d="M13 22l-3-9h6z" fill="currentColor"/></svg>
+</button>
+<nav class="menu" id="menu">
+  <div class="mcard mthanks hand"><img class="stk" src="img/wink.jpg" alt="" style="width:100px;padding:0;box-shadow:none;margin-bottom:6px">Thank you so much for stopping by!</div>
+  <div class="mcard">
+    <a href="#home">Home</a><a href="#work">Work</a><a href="#videos">Videos</a><a href="#mind">Skills</a><a href="#notes">Notes</a><a href="#about">About me</a><a href="#talk">Let's talk</a>
+    <small>Based in Sharjah, UAE</small>
+  </div>
+</nav>
+
+<!-- ============ WORKS ============ -->
+<style>
+.works{background:linear-gradient(180deg,rgba(18,10,58,.85),rgba(29,15,79,.75));color:#f2efff;padding:clamp(40px,6vw,90px) max(5vw,16px) clamp(50px,7vw,100px)}
+.works h2{font-size:clamp(34px,6.5vw,84px);text-shadow:0 0 30px rgba(196,181,253,.45);max-width:1240px;margin:0 auto}
+.filters{max-width:1240px;margin:22px auto 30px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.filters b{font-size:13px;letter-spacing:.04em;margin-right:4px}
+.chip{border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:99px;padding:8px 16px;font-weight:800;font-size:14px;min-height:44px}
+.chip[aria-pressed=true]{background:linear-gradient(135deg,#8be9fd,#c4b5fd);color:#120a3a;border-color:transparent}
+.cabinet{max-width:1240px;margin:0 auto;display:grid;gap:22px}
+.works{position:relative}
+.folder{position:relative;border-radius:0 18px 18px 18px;padding:28px clamp(18px,3vw,36px);color:#fff;margin-top:34px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 0 40px rgba(109,74,255,.25),0 20px 40px rgba(0,0,0,.35)}
+.folder::before{content:attr(data-tab);position:absolute;bottom:100%;left:0;padding:8px 22px 6px;border-radius:14px 14px 0 0;background:inherit;font-weight:800;font-size:13px;white-space:nowrap}
+.folder h3{font-size:clamp(28px,4vw,44px);margin:0;font-weight:800;line-height:1.05}
+.folder .kind{font-size:13px;font-weight:800;opacity:.8;margin:6px 0 12px}
+.folder ul{margin:12px 0 0;padding-left:18px}
+.folder li{margin:4px 0}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.gal button{border:0;padding:0;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.15);aspect-ratio:4/3;box-shadow:0 6px 14px rgba(0,0,0,.18);transition:transform .2s}
+.gal button:hover{transform:translateY(-3px) rotate(-1deg)}
+.gal button{background:#fff;padding:6px}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;border-radius:8px}
+.gal .big{grid-column:span 2;grid-row:span 2}
+.icon{aspect-ratio:16/10;border-radius:14px;background:rgba(255,255,255,.14);display:grid;place-items:center}
+.icon svg{width:70%;height:70%}
+.folder a{color:#fff;font-weight:800}
+.lb{position:fixed;inset:0;z-index:80;background:rgba(10,15,30,.88);display:none;place-items:center;padding:20px}
+.lb.open{display:grid}
+.lb>div{display:flex;flex-direction:column;align-items:center;text-align:center}.lb img{display:block;margin:0 auto}
+.lb img{max-width:min(100%,1000px);max-height:80vh;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.lb p{color:#fff;text-align:center;font-weight:700;margin:12px 0 0}
+.lb button{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;font-size:22px}
+.folder.hide{display:none}
+/* journal pages */
+.folder{background:var(--paper)!important;color:#3a3226;border-radius:4px 14px 14px 4px;padding-left:clamp(44px,5vw,64px);background-image:radial-gradient(rgba(60,40,120,.12) 1px,transparent 1.5px)!important;background-size:18px 18px!important;background-color:var(--paper)!important}
+.folder::after{content:"";position:absolute;left:12px;top:18px;bottom:18px;width:18px;background:radial-gradient(circle at 50% 50%,#1a1240 0 5px,transparent 6px) 0 0/18px 28px repeat-y;opacity:.85}
+.folder::before{background:var(--c)!important;color:#fff;transform:rotate(-2deg);border-radius:4px;bottom:calc(100% - 10px);left:30px;padding:6px 18px;box-shadow:0 3px 8px rgba(0,0,0,.25);font-family:"Space Mono",monospace;font-size:12px;opacity:.95}
+.folder h3{font-family:Caveat,cursive;font-size:clamp(34px,4.4vw,52px);font-weight:700;color:var(--c);line-height:1}
+.folder .kind{display:inline-block;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);padding:3px 10px;border-radius:6px;opacity:1;font-size:12px;font-family:"Space Mono",monospace}
+.folder p{font-size:16px}
+.gal{gap:16px;padding:10px 6px}
+.gal button{background:#fff;padding:7px 7px 18px;border-radius:3px;box-shadow:0 6px 14px rgba(0,0,0,.18);position:relative;overflow:visible;aspect-ratio:auto}
+.gal button img{aspect-ratio:4/3;border-radius:2px}
+.gal button:nth-child(odd){transform:rotate(-2deg)}.gal button:nth-child(even){transform:rotate(2deg)}
+.gal button:hover{transform:rotate(0) scale(1.03)}
+.gal button::before{content:"";position:absolute;top:-9px;left:50%;width:56px;height:18px;margin-left:-28px;background:color-mix(in srgb,var(--c) 45%,#fff);opacity:.8;transform:rotate(-3deg);z-index:1}
+.gal .big img{aspect-ratio:4/3.2}
+.icon{background:var(--c);transform:rotate(2deg);box-shadow:0 8px 18px rgba(0,0,0,.2);position:relative}
+.icon::before{content:"";position:absolute;top:-9px;left:40%;width:70px;height:20px;background:rgba(255,255,255,.6);transform:rotate(-4deg)}
+.folder a{color:var(--c)}
+.sticker{position:absolute;right:-14px;top:-22px;width:clamp(58px,6vw,78px);height:auto;transform:rotate(12deg);filter:drop-shadow(0 0 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 6px 8px rgba(0,0,0,.3));z-index:2;transition:transform .3s}
+.gal .vt{position:relative;background:#fff;padding:7px 7px 18px;border-radius:3px;box-shadow:0 6px 14px rgba(0,0,0,.18);transform:rotate(-1.5deg)}
+.gal .vt video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:2px;background:#111}
+.gal .vt.big video{aspect-ratio:4/3.2}
+.gal .vt::before{content:"";position:absolute;top:-9px;left:50%;width:56px;height:18px;margin-left:-28px;background:color-mix(in srgb,var(--c) 45%,#fff);opacity:.8;transform:rotate(-3deg);z-index:1}
+.gal .vt::after{content:"▶ video";position:absolute;left:14px;top:14px;font:700 11px "Space Mono",monospace;color:#fff;background:rgba(0,0,0,.55);padding:2px 6px;border-radius:4px}
+.ev{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:0 16px;border-radius:99px;background:var(--c);color:#fff!important;font-weight:800;text-decoration:none;font-size:14px}
+.gal button:only-child{max-width:440px;justify-self:center;width:100%}
+.icon{max-width:320px;width:100%;justify-self:center}
+.folder:hover .sticker{transform:rotate(-6deg) scale(1.1)}
+.folder:nth-child(even) .sticker{right:auto;left:auto;right:30%;top:auto;bottom:-24px;transform:rotate(-10deg)}
+@media(max-width:720px){.folder{grid-template-columns:1fr}}
+</style>
+<section class="works" id="work">
+  <div style="max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:20px;flex-wrap:wrap"><h2 style="margin:0;flex:1 1 400px">My classroom, my work</h2><img src="img/s_laptop.webp" alt="" aria-hidden="true" style="width:clamp(150px,17vw,230px);rotate:3deg;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))"></div>
+  <div class="filters" role="group" aria-label="Filter works">
+    <b>FILTER:</b>
+    <button class="chip" aria-pressed="true" data-f="all">All works</button>
+    <button class="chip" aria-pressed="false" data-f="teach">Active learning</button>
+    <button class="chip" aria-pressed="false" data-f="proj">Student projects</button>
+    <button class="chip" aria-pressed="false" data-f="comp">Competitions</button>
+    <button class="chip" aria-pressed="false" data-f="res">Resources &amp; design</button>
+    <button class="chip" aria-pressed="false" data-f="comm">Community</button>
+  </div>
+  <p style="max-width:1240px;margin:0 auto;font-size:17px">My approach is hands-on and project-based: students learn to code by building, playing and presenting. Every page shows real evidence from my classroom and from our ICT Department Best Practices. Tap any photo to see it bigger.</p>
+  <div class="cabinet" id="cabinet" style="position:relative"></div>
+  <img class="dst hm" src="img/s_chin.webp" alt="" aria-hidden="true" style="right:max(2vw,calc(50% - 660px));bottom:10px;width:clamp(170px,16vw,230px);rotate:3deg;z-index:6">
+  <img class="dst hm" src="img/s_writing.webp" alt="" aria-hidden="true" style="left:max(1vw,calc(50% - 660px));bottom:10px;width:clamp(150px,14vw,210px);rotate:-4deg;z-index:6">
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button id="lbx" aria-label="Close">✕</button><div><img id="lbi" alt=""><p id="lbc"></p></div></div>
+</section>
+
+<!-- ============ VIDEOS ============ -->
+<style>
+.vids{padding:clamp(40px,6vw,90px) max(5vw,16px);background:radial-gradient(ellipse at 80% 10%,rgba(34,211,238,.18),transparent 50%)}
+.vids .in{max-width:1240px;margin:0 auto}
+.vids h2{font-size:clamp(30px,5vw,60px);color:#8be9fd;text-shadow:0 0 24px rgba(139,233,253,.45)}
+.vids .lead{font-size:17px;max-width:62ch;margin:10px 0 30px;color:#d9dcff}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:28px}
+.vcard{position:relative;display:block;background:var(--paper);color:#3a3226;text-decoration:none;padding:12px 12px 16px;border-radius:4px;box-shadow:0 0 24px rgba(139,233,253,.15),0 12px 26px rgba(0,0,0,.4);transition:transform .25s}
+.vcard:nth-child(odd){transform:rotate(-1.2deg)}.vcard:nth-child(even){transform:rotate(1.2deg)}
+.vcard:hover{transform:rotate(0) translateY(-5px)}
+.vcard::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:20px;margin-left:-35px;background:rgba(139,233,253,.55);transform:rotate(-3deg)}
+.vscr::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 35%,transparent 70%,rgba(0,0,0,.3))}
+.vscr .big{display:none}.vscr .pl{position:relative;z-index:1;box-shadow:0 0 0 4px rgba(109,74,255,.55),0 6px 18px rgba(0,0,0,.35)!important}
+.vscr{position:relative;aspect-ratio:16/9;border-radius:6px;display:grid;place-items:center;overflow:hidden;background:var(--g)}
+.vscr b{position:absolute;left:12px;top:10px;font-family:"Space Mono",monospace;font-size:13px;color:#fff;opacity:.85}
+.vscr i{position:absolute;right:10px;bottom:8px;font-style:normal;font-family:"Space Mono",monospace;font-size:12px;background:rgba(0,0,0,.6);color:#fff;padding:2px 6px;border-radius:4px}
+.vscr .pl{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 0 24px rgba(255,255,255,.5)}
+.vscr .big{position:absolute;font-family:"Space Mono",monospace;font-weight:700;font-size:44px;color:rgba(255,255,255,.18);bottom:4px;left:14px}
+.vcard h3{font-family:Caveat,cursive;font-size:28px;line-height:1.05;margin:12px 0 4px}
+.vcard p{margin:0;font-size:14px}
+.vcard .eps{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.vcard .eps a{display:inline-grid;place-items:center;min-width:40px;min-height:40px;border-radius:8px;background:#5b21b6;color:#fff;font-weight:800;text-decoration:none;font-size:14px}
+.vcard .eps a:hover{background:#ff4d9d}
+.vcard.series{grid-column:span 2}
+.vcard.series .vscr{aspect-ratio:32/9}
+.vgrid{align-items:start}
+@media(max-width:640px){.vcard.series{grid-column:auto}.vcard.series .vscr{aspect-ratio:16/9}}
+.tkh{font-family:Orbitron,sans-serif;font-size:clamp(18px,2.2vw,24px);color:#ff9ccf;margin:46px 0 16px}
+.tk{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 4px 18px}
+.tk a{flex:0 0 200px;scroll-snap-align:start;position:relative;aspect-ratio:9/14;border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;text-decoration:none;background:var(--g);box-shadow:0 0 0 1px rgba(255,255,255,.15),0 10px 24px rgba(0,0,0,.4);transition:transform .25s}
+.tk a:hover{transform:translateY(-5px) rotate(-1deg)}
+.tk a::before{content:"";position:absolute;inset:0;border-radius:16px;background:linear-gradient(180deg,rgba(10,8,40,0) 35%,rgba(10,8,40,.85))}
+.tk a>*{position:relative}
+.tk a .e{position:absolute;top:12px;left:12px;font-size:26px;line-height:1;background:rgba(255,255,255,.85);border-radius:12px;padding:6px}
+.tk a b{font-size:15px;line-height:1.25}
+.tk a small{margin-top:6px;font:700 12px "Space Mono",monospace;opacity:.85}
+.yt{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:34px;padding:0 20px;border-radius:99px;background:linear-gradient(135deg,#6d4aff,#ff4d9d);color:#fff;font-weight:800;text-decoration:none}
+</style>
+<section class="vids" id="videos">
+  <div class="in">
+    <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap"><h2 style="flex:1 1 360px">Video lessons</h2><img src="img/s_mug.webp" alt="" aria-hidden="true" style="width:clamp(130px,14vw,190px);rotate:-3deg;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))"></div>
+    <p class="lead">Short lessons I record for my students on my YouTube channel, so they can learn and practise at their own pace.</p>
+    <div class="vgrid" id="vgrid"></div>
+    <h3 class="tkh">On TikTok · proud teacher moments</h3>
+    <div class="tk" id="tk"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="yt" href="https://www.youtube.com/@Neddo0o85">▶ My YouTube channel ↗</a><a class="yt" style="background:linear-gradient(135deg,#111,#ff0050 60%,#00f2ea)" href="https://www.tiktok.com/@nedaamakki0">♪ My TikTok ↗</a></div>
+  </div>
+</section>
+
+<!-- ============ MIND / SKILLS ============ -->
+<style>
+.mind{background:radial-gradient(ellipse at 50% 30%,rgba(109,74,255,.25),transparent 60%);color:#e9ecff;padding:clamp(40px,6vw,90px) max(5vw,16px);text-align:center;overflow:hidden}
+:root[data-theme=dark] .mind{background:#231f19;color:#f3ead8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .mind{background:#231f19;color:#f3ead8}}
+.mind h2{font-size:clamp(30px,5vw,60px);color:#8be9fd;text-shadow:0 0 24px rgba(139,233,253,.45)}
+:root[data-theme=dark] .mind h2{color:#6fd1c6}
+.mindgrid{max-width:1100px;margin:30px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;text-align:left}
+.ring{position:relative;height:490px}
+.ring svg.loop{position:absolute;left:50%;top:0;transform:translateX(-50%)}
+.charm{position:absolute;padding:8px 14px;border-radius:12px;font-weight:800;font-size:14px;color:#fff;outline:1px solid rgba(255,255,255,.25);transform-origin:50% -60px;animation:sway 4s ease-in-out infinite;box-shadow:0 4px 0 rgba(0,0,0,.18);white-space:nowrap}
+.charm::before{content:"";position:absolute;left:50%;bottom:100%;width:2px;height:var(--l,40px);background:linear-gradient(#ffd166,#8be9fd)}
+@keyframes sway{50%{transform:rotate(var(--r,4deg))}}
+.mindgrid p{font-size:17px}
+@media(max-width:820px){.mindgrid{grid-template-columns:1fr}.ring{height:490px;order:-1;max-width:420px;width:100%;margin:0 auto}}
+</style>
+<section class="mind" id="mind" style="position:relative">
+  <img class="dst fl hm" src="img/s_lookup.webp" alt="" aria-hidden="true" style="left:max(2vw,calc(50% - 640px));bottom:18px;width:clamp(150px,13vw,190px)">
+  <div class="bub ar hm" style="left:calc(max(2vw,calc(50% - 640px)) + clamp(140px,12vw,180px));bottom:clamp(120px,11vw,160px);rotate:-3deg">أحب التعلّم والتجربة<br>والصنع بيدي ♡</div>
+  <h2>A sneak peek at my mind</h2>
+  <div class="mindgrid">
+    <p class="hand" style="font-size:26px;line-height:1.25">"I love coding, and my goal is to inspire all my students to enjoy and love coding as much as I do."</p>
+    <div class="ring" id="ring">
+      <svg class="loop" width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="none" stroke="#c79a3f" stroke-width="10"/><circle cx="60" cy="60" r="44" fill="none" stroke="#f6d27b" stroke-width="3" stroke-dasharray="40 240"/></svg>
+    </div>
+    <p>I cover the whole teaching cycle: lesson plans, engaging presentations, assessments, quizzes and final exams, all aligned with learning objectives and standards. Tap a charm to give it a swing.</p>
+  </div>
+</section>
+
+<!-- ============ NOTES FROM MY CLASSROOM ============ -->
+<style>
+.notes{background:linear-gradient(180deg,rgba(11,18,56,.7),rgba(20,10,60,.7));color:#e9ecff;padding:clamp(40px,6vw,90px) max(5vw,16px)}
+:root[data-theme=dark] .notes{background:linear-gradient(#14264a,#0e1b36);color:#eef2fa}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .notes{background:linear-gradient(#14264a,#0e1b36);color:#eef2fa}}
+.notes .in{max-width:1240px;margin:0 auto}
+.notes h2{font-size:clamp(30px,5vw,60px);color:#8be9fd;text-shadow:0 0 24px rgba(139,233,253,.45)}
+:root[data-theme=dark] .notes h2{color:#6fd1c6}
+.notes .lead{font-size:17px;max-width:60ch;margin:10px 0 28px}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:26px}
+.pin{position:relative;padding:26px 20px 20px;color:#2d2618;box-shadow:0 0 24px rgba(139,233,253,.15),0 10px 22px rgba(0,0,0,.35);font-size:15px;transition:transform .25s}
+.pin:nth-child(odd){transform:rotate(-1.5deg)}.pin:nth-child(even){transform:rotate(1.5deg)}
+.pin:hover{transform:rotate(0) translateY(-4px)}
+.pin::before{content:"";position:absolute;top:-9px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--berry);box-shadow:0 3px 4px rgba(0,0,0,.25)}
+.pimg{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin:0 0 12px;border:6px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.15)}
+.pin.scene{grid-row:span 2}
+.pin b{display:block;font-size:17px;margin-bottom:6px}
+.pin small{display:block;margin-top:10px;font-weight:800;opacity:.6}
+.pin.ar{direction:rtl;text-align:right;font-family:Caveat,Nunito,sans-serif;font-size:22px;line-height:1.4}
+.notes .more{display:inline-flex;align-items:center;min-height:44px;margin-top:30px;padding:0 20px;border-radius:99px;background:linear-gradient(135deg,#6d4aff,#ff4d9d);color:#fff;font-weight:800;text-decoration:none}
+</style>
+<section class="notes" id="notes">
+  <div class="in">
+    <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap"><h2 style="flex:1 1 360px">Notes from my classroom</h2><img src="img/s_portrait.webp" alt="" aria-hidden="true" style="width:clamp(130px,14vw,190px);rotate:4deg;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))"></div>
+    <p class="lead">Ideas and proud moments I've shared on LinkedIn, pinned up for you.</p>
+    <div class="board">
+      <div class="pin scene" style="background:#fff;padding:12px 12px 16px"><img src="img/scene_corner.jpg" alt="Illustration of Ms. Nedaa at her creative desk with code, robots and notes" style="width:100%;display:block;border-radius:2px"><b style="margin-top:10px;font-family:Caveat,cursive;font-size:26px">My creative corner</b>Idea → plan → code → test → improve. Coffee, plants, robots and a notebook full of flowcharts.<small>A day in my life</small></div>
+      <div class="pin" style="background:#ffe38a"><b>Classroom management, the positive way</b>The best classroom management is not strict rules. It is motivation, recognition and good habits, like my monthly Top 5 Students. <a href="#work" style="color:#9d174d;font-weight:800">See the evidence ↑</a><small>Teaching idea</small></div>
+      <div class="pin" style="background:#ffd3dc"><b>Proud teacher moment</b>A Grade 10 electric escalator and a Grade 9 micro:bit traffic light with a pedestrian crossing. <a href="https://www.tiktok.com/@nedaamakki0/video/7613874396037483784" style="color:#9d174d;font-weight:800">Watch on TikTok ↗</a><small>Student projects</small></div>
+      <div class="pin" style="background:#efe0ff"><b>Creating with AI</b>Turning a simple photo into personalised artwork, like the portrait of me at the top of this page, and showing students how to create alongside technology.<small>AI &amp; creativity</small></div>
+      <div class="pin ar" style="background:#fff3d6">قد تنسى أسماءنا الأيام، لكن لن تنسى قلوب طلابنا كلمةً طيبة قلناها، أو ثقةً زرعناها.<small style="font-family:Nunito;font-size:13px">رسالة معلم · <a href="https://www.tiktok.com/@nedaamakki0/video/7701701258641427764" style="color:#9d174d">TikTok ↗</a></small></div>
+    </div>
+    <a class="more" href="https://www.linkedin.com/in/nedaa-mekky-44588627/">Follow me on LinkedIn ↗</a>
+  </div>
+</section>
+
+<!-- ============ ABOUT / NOTEBOOK ============ -->
+<style>
+.about{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(255,77,157,.2),transparent 55%);padding:clamp(40px,6vw,90px) max(4vw,12px)}
+:root[data-theme=dark] .about{background:linear-gradient(#21442a,#142b1a)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .about{background:linear-gradient(#21442a,#142b1a)}}
+.about h2{font-size:clamp(34px,6vw,76px);text-align:center;background:linear-gradient(100deg,#8be9fd,#c4b5fd,#ff9ccf);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(139,233,253,.4))}
+.book{max-width:1100px;margin:26px auto 0;background:linear-gradient(135deg,#3b1d8a,#1d0f4f);box-shadow:0 0 0 2px rgba(139,233,253,.35),0 0 60px rgba(109,74,255,.45),0 30px 60px rgba(0,0,0,.4);border-radius:18px;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.3)}
+.pages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:10px}
+.pages::-webkit-scrollbar{display:none}
+.spread{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--paper);color:var(--paperInk);background-image:linear-gradient(90deg,transparent calc(50% - 1px),rgba(0,0,0,.12) 50%,transparent calc(50% + 1px)),radial-gradient(rgba(0,0,0,.06) 1px,transparent 1.5px);background-size:100% 100%,18px 18px}
+.pg{padding:clamp(18px,3vw,40px)}
+.pg h3{font-family:Caveat,cursive;font-size:38px;line-height:1;margin:0 0 14px;color:var(--berry)}
+:root[data-theme=dark] .pg h3{color:#ff8fae}
+.pg p{margin:0 0 12px}
+.idcard{background:#fff;color:#3a3226;border-radius:6px;padding:16px 18px;box-shadow:0 6px 14px rgba(0,0,0,.12);transform:rotate(-2deg);max-width:300px;position:relative}
+.idcard::before{content:"";position:absolute;top:-10px;left:40%;width:70px;height:22px;background:rgba(242,182,50,.7);transform:rotate(3deg)}
+.flag{width:33px;height:22px;vertical-align:-5px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.idcard .flags{display:flex;align-items:center;gap:10px;margin-top:12px}.hug{font-size:30px;line-height:1}
+.idcard dt{font-size:12px;font-weight:800;opacity:.6;margin-top:8px}.idcard dd{margin:0;font-weight:700}
+.sticky{display:inline-block;background:#ffe38a;color:#3a3226;padding:10px 14px;transform:rotate(2deg);box-shadow:0 4px 10px rgba(0,0,0,.12);font-family:Caveat,cursive;font-size:22px;margin-top:16px}
+.tl{list-style:none;margin:0;padding:0;border-left:2px dashed rgba(0,0,0,.2)}
+.tl li{position:relative;padding:0 0 14px 18px}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--mustard);border:2px solid var(--paper)}
+.tl time{font-size:13px;font-weight:800;opacity:.65;white-space:nowrap}.tl b{display:block}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.tool{background:#fff;color:#3a3226;border-radius:12px;padding:12px 8px;text-align:center;font-weight:800;font-size:14px;box-shadow:0 3px 0 rgba(0,0,0,.1)}
+.tool i{display:block;font-style:normal;font-family:"Archivo Black";font-size:22px;color:var(--teal)}
+.pdstat{display:flex;align-items:center;gap:14px;background:#fff;color:#3a3226;border-radius:14px;padding:12px 16px;box-shadow:0 4px 0 rgba(0,0,0,.08)}.pdstat b{font-family:"Archivo Black";font-size:44px;color:var(--berry);line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{background:rgba(15,95,90,.12);border-radius:99px;padding:5px 12px;font-size:14px;font-weight:700}
+.spread{position:relative}
+.pg{padding-bottom:28px!important;padding-top:58px!important}
+.pages{align-items:flex-start;transition:height .35s;background:#f5e9d3}
+.pages{overflow:hidden!important;height:auto!important;display:block!important;scroll-snap-type:none!important}
+.spread{display:none!important}.spread.on{display:grid!important}
+.spread.nx{animation:pgin .45s ease}.spread.pv{animation:pgin2 .45s ease}
+@keyframes pgin{from{opacity:0;transform:perspective(1400px) rotateY(-8deg) translateX(30px)}}@keyframes pgin2{from{opacity:0;transform:perspective(1400px) rotateY(8deg) translateX(-30px)}}
+
+.mef{display:block;height:auto;filter:drop-shadow(0 8px 12px rgba(0,0,0,.28));position:relative;z-index:2}
+@media(max-width:720px){.nsk.mid,.ncode.mid,.nquote.mid{display:none}}
+.mesk{filter:drop-shadow(0 8px 12px rgba(0,0,0,.3))!important;transition:transform .3s}
+@media(max-width:720px){.mef{max-width:44%}.pg{padding-bottom:24px!important}.nquote{display:none}}
+.nsk{position:absolute;z-index:2;pointer-events:none;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 5px 6px rgba(0,0,0,.25))}
+.ncode{position:absolute;z-index:2;pointer-events:none;font:700 12px/1.3 "Space Mono",monospace;background:#1a1240;color:#8be9fd;padding:6px 10px;border-radius:6px;box-shadow:0 0 0 2px #fff,0 5px 10px rgba(0,0,0,.25);white-space:nowrap}
+.ncode i{font-style:normal;color:#ff9ccf}
+.nquote{white-space:nowrap;position:absolute;z-index:2;pointer-events:none;font:700 17px/1.1 Caveat,cursive;color:#5b21b6;background:#fff;padding:5px 12px;border-radius:10px;box-shadow:0 0 0 2px #f3e8ff,0 5px 10px rgba(0,0,0,.18);text-align:center}
+@media(max-width:720px){.nquote{font-size:16px;max-width:150px}.ncode{font-size:10px}}
+
+/* vintage girly notebook */
+.book{background:radial-gradient(ellipse at 30% 20%,#e7a9b8 0,#c97b8f 45%,#a85a70 100%)!important;padding:18px!important;border-radius:14px 22px 22px 14px!important;position:relative;box-shadow:0 0 0 2px #7d3b52,0 0 60px rgba(255,156,207,.35),0 30px 60px rgba(0,0,0,.45)!important}
+.book::before{content:"";position:absolute;inset:7px;border:2px dashed rgba(255,235,240,.75);border-radius:10px 16px 16px 10px;pointer-events:none}
+.book::after{content:"";position:absolute;right:16%;bottom:-46px;width:22px;height:70px;background:linear-gradient(#e85d8a,#c2185b);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);box-shadow:0 4px 8px rgba(0,0,0,.3);z-index:3}
+.corner{position:absolute;width:34px;height:34px;z-index:3;background:linear-gradient(135deg,#f6d28b,#c9963e);pointer-events:none}
+.corner.tl{left:0;top:0;clip-path:polygon(0 0,100% 0,0 100%);border-radius:12px 0 0 0}.corner.tr{right:0;top:0;clip-path:polygon(0 0,100% 0,100% 100%);border-radius:0 20px 0 0}
+.corner.bl{left:0;bottom:0;clip-path:polygon(0 0,0 100%,100% 100%);border-radius:0 0 0 12px}.corner.br{right:0;bottom:0;clip-path:polygon(100% 0,100% 100%,0 100%);border-radius:0 0 20px 0}
+.pages{border-radius:6px!important;box-shadow:0 3px 0 #efe3cf,0 6px 0 #e6d6bc,0 9px 0 #dccaa9,0 12px 14px rgba(0,0,0,.25)}
+.spread,.spread:nth-child(n){background-color:#f5e9d3!important;background-image:linear-gradient(90deg,rgba(120,80,40,.0) 0,rgba(120,80,40,.0) calc(50% - 40px),rgba(120,80,40,.18) 50%,rgba(120,80,40,.0) calc(50% + 40px)),radial-gradient(ellipse at 12% 18%,rgba(190,140,80,.14),transparent 30%),radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(150,100,50,.22) 100%),repeating-linear-gradient(transparent 0 27px,rgba(110,140,200,.28) 27px 28px)!important;background-size:100% 100%!important;color:#4a3528!important;font-family:Kalam,Nunito,cursive}
+.pg{position:relative;font-size:16.5px;line-height:28px}
+.pg::before{content:"";position:absolute;top:0;bottom:0;left:clamp(10px,2.2vw,26px);width:2px;background:rgba(232,93,138,.45);box-shadow:4px 0 0 rgba(232,93,138,.25)}
+.pg p{line-height:28px}
+.pg h3{font-family:"Dancing Script",cursive!important;font-size:42px!important;color:#c2185b!important;font-weight:700;text-shadow:1px 1px 0 rgba(255,255,255,.6)}
+.pg h3::after{content:" ♡";font-size:.6em;color:#e85d8a}
+.idcard{background:#fffaf2!important;color:#4a3528!important;border:1px solid #ead7c0;font-family:Kalam,cursive;box-shadow:0 8px 16px rgba(120,80,40,.2)!important}
+.idcard::before{background:repeating-linear-gradient(45deg,#f8bbd0 0 6px,#fce4ec 6px 12px)!important;opacity:.9;height:24px!important}
+.idcard dt{color:#b06a84;opacity:1!important;font-family:Nunito,sans-serif}
+.sticky{background:#ffd6e3!important;color:#6b2c45!important;font-family:"Dancing Script",cursive!important;box-shadow:0 6px 12px rgba(120,60,80,.2)!important}
+.tl{border-left:2px dashed rgba(194,24,91,.35)!important}
+.tl li::before{content:"♥"!important;width:auto!important;height:auto!important;background:none!important;border:0!important;color:#e85d8a;font-size:15px;left:-9px!important;top:2px!important;line-height:1}
+.tl time{color:#a3466b;opacity:1!important;font-family:Nunito,sans-serif}
+.tool{background:#fff5f8!important;color:#6b2c45!important;border:1px dashed #f0a6c0;box-shadow:0 3px 0 rgba(194,24,91,.15)!important;font-family:Kalam,cursive}
+.tool i{color:#c2185b!important;font-family:"Dancing Script",cursive!important;font-size:26px!important}
+.chips span{background:#fde2ec!important;color:#6b2c45;border:1px solid #f6bfd2;font-family:Kalam,cursive;font-weight:400!important}
+.pdstat{background:#fff5f8!important;border:2px dotted #f0a6c0}
+.pdstat b{color:#c2185b!important;font-family:"Dancing Script",cursive!important;font-size:54px!important}
+.pg .btn{border-color:#c2185b;color:#c2185b}
+.bnav button{background:#ffd6e3!important;color:#7d3b52!important;box-shadow:0 0 0 2px #c97b8f}
+.about h2{font-family:"Dancing Script",cursive!important;letter-spacing:0;font-size:clamp(48px,8vw,96px)!important;background:linear-gradient(100deg,#ffd6e3,#ff9ccf,#f6d28b)!important;-webkit-background-clip:text!important;background-clip:text!important}
+@media(max-width:720px){.spread,.spread:nth-child(n){background-image:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(150,100,50,.22) 100%),repeating-linear-gradient(transparent 0 27px,rgba(110,140,200,.28) 27px 28px)!important}.book::after{right:10%}}
+.bnav{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:56px;color:#fffbea;font-weight:800}
+.bnav button{width:48px;height:48px;border-radius:50%;border:0;background:#fffbea;color:#3a3226;font-size:20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;border:2px solid currentColor;color:inherit;text-decoration:none;font-weight:800;margin:6px 8px 0 0;background:transparent}
+@media(max-width:720px){.spread{grid-template-columns:1fr;background-image:radial-gradient(rgba(0,0,0,.06) 1px,transparent 1.5px);background-size:18px 18px}}
+</style>
+<section class="about" id="about">
+  <img class="dst fl hm" src="img/s_coffee.webp" alt="" aria-hidden="true" style="left:max(1vw,calc(50% - 720px));top:6px;width:clamp(100px,9vw,140px)">
+  <div class="bub hm" style="left:calc(max(1vw,calc(50% - 720px)) + clamp(95px,8.5vw,130px));top:20px;rotate:-4deg;font-size:16px">coffee + plan = magic ☕</div>
+  <h2>About me</h2>
+  <div class="book"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+    <div class="pages" id="pages" tabindex="0" aria-label="Notebook, use arrow keys to turn pages">
+      <div class="spread">
+        <div class="pg">
+          <h3>Who is Nedaa?</h3>
+          <img class="mef" src="img/me_bookgirl.webp" alt="" style="float:right;width:150px;margin:2px -8px 8px 10px;transform:rotate(-2deg)"><dl class="idcard"><dt>Name</dt><dd>Nedaa Albayyouk</dd><dt>Date of birth</dt><dd>30 July 1985</dd><dt>Nationality</dt><dd>Palestinian <svg class="flag" viewBox="0 0 30 20" aria-label="Palestine flag" role="img"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#000"/><rect y="13.33" width="30" height="6.67" fill="#007a3d"/><path d="M0 0L12 10 0 20z" fill="#ce1126"/></svg></dd><dt>Born in</dt><dd>United Arab Emirates, my second home</dd><dd class="flags"><span class="hug" aria-hidden="true">🤗</span><svg class="flag" viewBox="0 0 30 20" aria-label="United Arab Emirates flag" role="img"><rect width="30" height="6.67" fill="#00732f"/><rect y="6.67" width="30" height="6.67" fill="#fff"/><rect y="13.33" width="30" height="6.67" fill="#000"/><rect width="8" height="20" fill="#ff0000"/></svg></dd><dt>Role</dt><dd>ICT &amp; Programming Teacher</dd><dt>Experience</dt><dd>5 years teaching · 11 years in total</dd><dt>Licensed</dt><dd>MOE license &amp; SPEA approval</dd><dt>Based in</dt><dd>Sharjah, United Arab Emirates</dd></dl>
+          <div class="sticky">Arabic &amp; English · native / bilingual</div>
+        </div>
+        <div class="pg">
+          <p>I'm an MOE-certified Computer Science teacher with 5 years in the classroom and SPEA teaching approval. Before the classroom, I spent years in school administration, HR, graphic design and IT training, so I know how a school runs from the timetable to the lab.</p>
+          <p>I love turning abstract ideas like loops, logic and algorithms into hands-on projects students are proud to show off. My classes lean on project-based learning, gamification and a lot of "let's try it and see".</p>
+          <img class="stk tilt2" src="img/sketch_teacher.jpg" alt="Pencil sketch of Ms. Nedaa in her classroom" style="width:170px;float:right;margin:0 0 12px 14px">
+          <p class="hand" style="font-size:24px">My amazing students are my biggest achievement.</p>
+        </div>
+      </div>
+      <div class="spread">
+        <div class="pg">
+          <h3>My work journey</h3>
+          <ol class="tl">
+            <li><time>Oct 2022 – now</time><b>ICT &amp; Programming Teacher</b>The Modern American International School, Sharjah</li>
+            <li><time>Oct 2021 – Jul 2022</time><b>Design &amp; Technology Teacher (MOE)</b>Private National School, Ajman</li>
+            <li><time>Nov 2018 – Oct 2021</time><b>School Secretary &amp; HR Coordinator</b>Al Itqan American School, Sharjah</li>
+          </ol>
+          <img class="mef" src="img/me_books.webp" alt="" style="width:190px;margin:18px 0 0 auto;rotate:-4deg">
+        </div>
+        <div class="pg">
+          <ol class="tl" style="margin-top:8px">
+            <li><time>Sep 2011 – Nov 2013</time><b>Administrative Executive &amp; Graphic Designer</b>Dr. Sunny Healthcare Group, Sharjah</li>
+            <li><time>Aug 2010 – Feb 2011</time><b>Administrative Assistant</b>MSA Advertising</li>
+            <li><time>2009 – 2010</time><b>IT Trainer</b>International Training Institute, Dubai Knowledge Village</li>
+          </ol>
+          <div class="sticky">Every role taught me something I now use in class.</div>
+        </div>
+      </div>
+      <div class="spread">
+        <div class="pg">
+          <h3>My toolbox</h3>
+          <div class="tools">
+            <div class="tool"><i>Py</i>Python</div><div class="tool"><i>Sc</i>Scratch</div><div class="tool"><i>&lt;/&gt;</i>HTML &amp; CSS</div>
+            <div class="tool"><i>µb</i>micro:bit</div><div class="tool"><i>&lt;?</i>PHP &amp; Java</div><div class="tool"><i>DB</i>MySQL</div>
+            <div class="tool"><i>Ar</i>Arduino</div><div class="tool"><i>Ps</i>Photoshop</div><div class="tool"><i>3D</i>CAD</div>
+            <div class="tool"><i>▶</i>Videography</div><div class="tool"><i>Of</i>MS Office</div><div class="tool"><i>Cl</i>Google Classroom</div>
+          </div>
+          <div style="display:flex;gap:16px;margin-top:22px;align-items:end"><img class="stk tilt2" src="img/basket.jpg" alt="Basket of circuit boards and pens" style="width:150px"></div>
+        </div>
+        <div class="pg">
+          <h3>What I bring</h3>
+          <p style="font-weight:800;margin-bottom:6px">In the classroom</p>
+          <div class="chips"><span>Curriculum design</span><span>Lesson planning</span><span>Project-based learning</span><span>Differentiation</span><span>Assessment design</span><span>Classroom management</span><span>Blended learning</span></div>
+          <p style="font-weight:800;margin:16px 0 6px">Behind the scenes</p>
+          <div class="chips"><span>Programme coordination</span><span>Staff training</span><span>Timetabling</span><span>Policy &amp; compliance</span><span>Budgeting</span><span>Event planning</span></div>
+          <img class="mef" src="img/me_note.webp" alt="" style="width:190px;margin:16px 0 0 auto;rotate:3deg">
+        </div>
+      </div>
+      <div class="spread">
+        <div class="pg">
+          <h3>Licences &amp; degree</h3>
+          <ol class="tl">
+            <li><time>MOE</time><b>Computer Science Teaching License</b>Python, Cycle 3</li>
+            <li><time>SPEA</time><b>Sharjah Private Education Authority</b>Approved to teach Computer Science · appointment letter issued</li>
+            <li><time>May 2022 – May 2024</time><b>Design &amp; Technology Transitional Teaching License</b>UAE Ministry of Education · Cycle 2</li>
+            <li><time>Nov 2021</time><b>Design &amp; Technology Teaching Approval</b>UAE Ministry of Education · Cycles 1 &amp; 2</li>
+            <li><time>2004 – 2009</time><b>Bachelor's degree, Information Technology Systems</b>Islamic University of Gaza · MOE degree equivalency</li>
+          </ol>
+        </div>
+        <div class="pg">
+          <div class="pdstat"><b>43</b><span>professional development courses, recorded on my SPEA profile</span></div>
+          <p style="font-weight:800;margin:16px 0 6px">AI &amp; future skills</p>
+          <div class="chips"><span>Certified AI Educator</span><span>Generative AI at work · Microsoft</span><span>Work smarter with AI · Microsoft</span><span>Cloud computing · Microsoft Learn</span><span>NotebookLM for teaching</span><span>AI program basics</span></div>
+          <p style="font-weight:800;margin:16px 0 6px">Educational technology</p>
+          <div class="chips"><span>EdTech: principles, strategies, applications · Queen Rania Teacher Academy</span><span>Digital learning &amp; assessment</span><span>Professional communication tools</span><span>Code School Finland teaching certificate</span></div>
+        </div>
+      </div>
+      <div class="spread">
+        <div class="pg">
+          <h3>Always learning</h3>
+          <p style="font-weight:800;margin:0 0 6px">Teaching practice</p>
+          <div class="chips"><span>Lesson planning, questioning &amp; Bloom's taxonomy</span><span>UAE framework &amp; classroom observation</span><span>Gamification of learning</span><span>Assessment of online learning</span><span>Science of reading</span><span>Readers programme · Tamkeen</span><span>Engaging parents in learning</span><span>What makes a good teacher</span><span>Innovation</span><span>How to be a creative innovator</span></div>
+          <p style="font-weight:800;margin:16px 0 6px">Inclusion &amp; wellbeing</p>
+          <div class="chips"><span>Supporting people of determination</span><span>Behavioural disorders</span><span>The art of dealing with behaviour</span><span>Emotional intelligence</span><span>Child mental health</span><span>Building a positive attitude</span><span>School crisis protocol</span></div>
+        </div>
+        <div class="pg">
+          <p style="font-weight:800;margin:0 0 6px">Safety online and offline · with Sharjah Police</p>
+          <div class="chips"><span>Cyber security</span><span>Cyber crimes</span><span>Child protection law</span><span>Security sense</span></div>
+          <p style="font-weight:800;margin:16px 0 6px">Programming &amp; professional skills</p>
+          <div class="chips"><span>PHP programming</span><span>Java programming</span><span>Advanced Excel</span><span>English writing skills</span><span>Executive secretary</span><span>Six steps to success</span><span>Creative leadership in volunteering</span></div>
+          
+        </div>
+      </div>
+      <div class="spread">
+        <div class="pg">
+          <h3>To be continued…</h3>
+          <p>The next page is still blank, on purpose. There's always a new language to learn, a new lesson to build and a new student who suddenly gets it.</p>
+          <a class="btn" href="#talk">Let's talk</a>
+          
+        </div>
+        <div class="pg" style="display:flex;flex-direction:column;align-items:center"><p class="hand" style="font-size:34px;transform:rotate(-3deg);margin:0 0 10px;text-align:center">Every page is a new lesson ♡<br>See you in the next chapter!</p><img class="mef" src="img/me_wink.webp" alt="" style="width:210px;rotate:6deg"></div>
+      </div>
+      </div>
+    </div>
+  </div>
+  <div class="bnav"><button id="prev" aria-label="Previous page">‹</button><span id="pnum">Spread 1 of 6</span><button id="next" aria-label="Next page">›</button></div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<style>
+.talk{position:relative;min-height:640px;background:radial-gradient(circle at 80% 30%,rgba(255,77,157,.35),transparent 30%),radial-gradient(circle at 15% 70%,rgba(34,211,238,.25),transparent 35%),radial-gradient(ellipse at 50% 120%,#3b1d8a,transparent 60%);display:grid;place-items:center;padding:80px 16px;overflow:hidden}
+.glass{position:relative;z-index:2;width:min(560px,100%);background:var(--glass);backdrop-filter:blur(14px);border:1px solid rgba(139,233,253,.4);color:#e9ecff;border-radius:28px;padding:36px clamp(20px,4vw,44px);text-align:center;box-shadow:0 30px 60px rgba(0,40,90,.2)}
+.avatar{width:120px;height:120px;margin:-100px auto 14px;border-radius:50%;border:4px solid #8be9fd;overflow:hidden;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.18)}.avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:scale(1.04);background:#fff}
+.glass h2{font-size:clamp(36px,6vw,52px)}
+.glass p{margin:10px auto 18px;max-width:42ch}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.cta a,.cta button{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;border:0;background:#fff;color:#1d2433;font-weight:800;text-decoration:none;font-size:15px}
+.cta .main{background:linear-gradient(135deg,#6d4aff,#ff4d9d);color:#fff}
+.addr{margin-top:16px;font-weight:700;font-size:15px;overflow-wrap:anywhere}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-size:14px}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:#3fbf5a;box-shadow:0 0 0 4px rgba(63,191,90,.25)}
+.fwrap{display:flex;align-items:flex-end;justify-content:center;gap:18px;flex-wrap:wrap}.fst{height:110px;width:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}.fst.walk{height:130px;animation:walk 14s linear infinite}
+@keyframes walk{0%{translate:-30px 0}50%{translate:30px 0}100%{translate:-30px 0}}
+@media(max-width:600px){.fst{height:80px}.fst.walk{display:none}}
+footer{text-align:center;padding:22px;font-size:14px;background:rgba(7,10,31,.8);color:#c4b5fd;border-top:1px solid rgba(139,233,253,.2)}
+</style>
+<section class="talk" id="talk">
+  <img class="dst fl hm" src="img/s_cross.webp" alt="" aria-hidden="true" style="left:max(3vw,calc(50% - 520px));bottom:40px;width:clamp(150px,14vw,210px);rotate:-3deg">
+  <img class="dst fl2 hm" src="img/s_wink.webp" alt="" aria-hidden="true" style="right:max(3vw,calc(50% - 520px));bottom:60px;width:clamp(140px,13vw,200px);rotate:4deg">
+  <div class="bub ar hm tr" style="right:max(3vw,calc(50% - 520px));bottom:calc(60px + clamp(160px,15vw,230px));rotate:3deg">خطوة اليوم تصنع<br>مستقبل الغد ✦</div>
+  <div class="glass">
+    <div class="avatar"><img src="img/linkedin_photo.jpg" alt="Ms. Nedaa Mekky teaching Python at the whiteboard, pencil sketch"></div>
+    <h2>Let's talk</h2>
+    <p>Looking for an ICT and programming teacher who makes coding hands-on, creative and fun? I'd love to hear from you.</p>
+    <div class="cta">
+      <a class="main" href="mailto:ms.makki@gmail.com">✉ ms.makki@gmail.com</a>
+      <a href="https://www.linkedin.com/in/nedaa-mekky-44588627/">in · LinkedIn ↗</a>
+    </div>
+    <div class="status">Based in Sharjah, UAE · open to new opportunities</div>
+  </div>
+</section>
+<footer><div class="fwrap"><img src="img/s_hugbook.webp" alt="" aria-hidden="true" class="fst"><span>© 2026 Nedaa Albayyouk · Made with code, coffee and a little stardust</span><img src="img/s_rest.webp" alt="" aria-hidden="true" class="fst"><img src="img/s_bag.webp" alt="" aria-hidden="true" class="fst walk"></div></footer>
+
+<script>
+{
+const works=[
+ {f:'teach',tab:'Hanging Knowledge',c:'#0e7490',t:'Hanging Knowledge',k:'Active learning · ICT',d:'Students answer questions on cards and pin them on a classroom "washing line", turning revision into a moving, visible activity.',img:[['hanging','Hanging Knowledge line in class']]},
+ {f:'teach',tab:'Scratch Puzzle',c:'#9d174d',t:'Scratch Puzzle',k:'Unplugged coding · Scratch',d:'Printed Scratch blocks become puzzle pieces. Students build scripts with their hands before they ever touch the computer.',img:[['scratch1','Building a Scratch script with paper blocks'],['scratch2','Scratch puzzle pieces'],['puzzlebag','Scratch puzzle sets ready for class']]},
+ {f:'teach',tab:'Sketchnote lessons',c:'#0e7490',t:'Sketchnote lessons',k:'Visual learning · ICT troubleshooting',d:'I turn lessons into hand-drawn visual maps on the whiteboard: troubleshooting device performance, checking compatibility and migrating data. Then students step up and draw the next part themselves.',img:[['sketchnote2','Whiteboard sketchnote of troubleshooting and data migration'],['whiteboard_student','A student adding to the whiteboard sketchnote']]},
+ {f:'teach',tab:'Order cards',c:'#9d174d',t:'Order the cards',k:'Grade 8 · Algorithms',d:'Students get shuffled cards with each step of an algorithm and race to put them in the right order, then explain their thinking out loud.',img:[['ordercards','Grade 8 students sorting algorithm cards']]},
+ {f:'teach',tab:'Flowcharts',c:'#047857',t:'Hands-on flowcharts',k:'Grade 11 · Problem solving',d:'Before coding, Grade 11 students design their programs as paper flowcharts with real shapes, scissors and sticky notes, then check the logic together.',img:[['flow1','A flowchart for a program, designed on paper'],['flow2','Cutting out flowchart shapes'],['flow3','Building flowcharts in groups']]},
+ {f:'teach',tab:'Top 5 Students',c:'#b45309',t:'Monthly "Top 5 Students"',k:'Classroom management · Motivation · Sep 2026',d:'Every month I recognise five students per class for respect, positive behaviour and on-time Google Classroom work. They earn full marks on the practical quiz, a printed Certificate of Excellence and a small gift, and the list is announced on Google Classroom. Everyone else hears: your turn could be next month.',img:[['top5_8g','Grade 8 Top 5 Students of September with their certificates'],['top5_9g','Top 5 Students of September with certificates and gifts'],['top5_8b','Top 5 Students of September, cryptography lesson'],['top5_post1','Top 5 announcement on Google Classroom'],['rewards','Handmade reward cards']]},
+ {f:'teach',tab:'PHP with cards',c:'#5b21b6',t:'PHP coding with cards',k:'Unplugged coding · PHP',d:'Variables, data types and Boolean logic explained with magnetic cards on the whiteboard, followed by an Action Cards Challenge where teams race to answer.',img:[['php','PHP variables and data types on the whiteboard']]},
+ {f:'proj',tab:'Project-based builds',c:'#be185d',t:'Project-based learning',k:'Design & build · Grades 7–12',d:'Students plan, build and present real models: a buzz-wire game, bridges, smart-city boards and light-up circuits.',img:[['buzzwire','Buzz Wire Game made by students'],['lights','Light-up circuit project'],['bridge','Model bridge'],['proj1','Student model'],['proj2','Student game board']]},
+ {f:'proj',tab:'micro:bit',c:'#1d4ed8',t:'Projects with micro:bit',k:'Physical computing',d:'Programming micro:bit boards to sense, react and move: a smart plant pot, a line-following car and interactive cardboard machines.',img:[['v_microbit','Wiring a micro:bit circuit','v'],['microbit4','Building a button and LED circuit with micro:bit'],['microbit2','Smart plant pot with micro:bit'],['microbit3','Line-following car on a track'],['microbit1','Cardboard micro:bit project']]},
+ {f:'proj',tab:'AI classifier',c:'#5b21b6',t:'Training an AI classifier',k:'Grade 10 · Artificial intelligence',d:'Grade 10 students trained their own image classifier: they collected examples, taught the model to tell them apart, then tested where it got confused, and why.',img:[['ai2','Training an AI classifier with coloured cards'],['ai1','Testing the AI model on a laptop']]},
+ {f:'proj',tab:'Scratch games',c:'#b45309',t:'Scratch games & stories',k:'Student projects · Scratch',d:'Students design and code their own interactive games and animated stories in Scratch, and submit them on Google Classroom.',img:[['scratchp2','Student Scratch game: The Chosen One'],['scratchp3','Student Scratch animated story']]},
+ {f:'proj',tab:'Electric Escalator',c:'#4338ca',t:'Electric Escalator',k:'Student project · Grade 10',d:'A Grade 10 student turned a real-life idea into a working model of an electric escalator, combining engineering thinking, programming and creativity.',img:[['escalator','The Grade 10 electric escalator model and its presentation']],tt:'7613879543081798919'},
+ {f:'proj',tab:'Traffic light',c:'#047857',t:'Traffic light with pedestrian crossing',k:'micro:bit project · Grade 9',d:'A Grade 9 student programmed a micro:bit to simulate a traffic light system with a pedestrian crossing, linking logic and code to everyday life.',img:[['trafficlight','Traffic light and pedestrian crossing controlled by two micro:bits']],tt:'7613874396037483784'},
+ {f:'proj',tab:'HTML websites',c:'#047857',t:'HTML & CSS website projects',k:'Web design · Term 3 final project',d:'Students designed and coded their own multi-page websites, such as "Applications of AI", from a blank file to a finished site.',img:[['html1','Student website: Applications of AI'],['html2','Student HTML code']]},
+ {f:'comp',tab:'ASCC 2026 · AI',c:'#5b21b6',t:'Python for AI at AUS (ASCC-2026)',k:'Competition · Grades 11–12 · Apr 2026 · Machine learning',d:'I prepared our team "Alpha Programmers" for Track 2 of the American University of Sharjah School Computing Competition. In two monitored hours, with no AI tools allowed, they analysed the California Housing dataset in Python, trained Linear Regression and Random Forest models with 5-fold cross-validation, and found Random Forest more accurate (average MSE 0.454 vs 0.652). All three earned AUS participation certificates.',img:[['ascc_scatter','Students\' regression plot: median income vs house price'],['ascc_corr','Students\' feature correlation heatmap'],['ascc_rf','Random Forest error per fold'],['ascc_cert','AUS participation certificate, ASCC-2026']]},
+ {f:'comp',tab:'RIT 2025',c:'#9d174d',t:'RIT Dubai Engineering Competition',k:'Competition · Grades 11–12 · Nov 2025 · Robotics & cybersecurity',d:'Two teams represented us at RIT Dubai: one built and programmed a soccer-playing robot for the Robo Soccer challenge, the other trained in cryptography and steganography for the Cybersecurity Capture the Flag.',img:[['rit_robot','Programming the Robo Soccer robot'],['rit_robot2','Testing the robot wiring'],['rit_soccer','RIT Robo Soccer competition page'],['rit_cyber','RIT Cybersecurity CTF competition page']]},
+ {f:'comp',tab:'IoT & AI 2025',c:'#047857',t:'UAE IoT & AI Challenge (7th edition)',k:'Competition · Grades 10–12 · Oct 2025 · IEEE TEMS',d:'Two of my teams joined this national innovation challenge and its bootcamp. One built the "Gyroscopic Spoon", a stabilising spoon prototype using a gyroscope, servo and microcontroller; the other designed "CareMind", an AI app for elderly care, complete with IoT layers and a value proposition.',img:[['iot_proto','Gyroscopic Spoon final prototype'],['iot_parts','Parts list: microcontroller, gyroscope, servo'],['iot_spoon','Gyroscopic Spoon presentation'],['iot_care','CareMind: AI application for elderly care'],['iot_layers','CareMind IoT layers'],['iot_value','Value proposition canvas'],['iot_agenda','Challenge bootcamp agenda']]},
+ {f:'comp',tab:'Code Battle',c:'#b45309',t:'Code Battle',k:'Competition · Grades 9–12 · HTML & Scratch · Nov 2024',d:'I registered our gifted students for Code Battle (Dtec × iCode Jr) and ran online preparation meetings on Google Meet before the competition.',img:[['codebattle_poster','Code Battle 2024 competition poster'],['codebattle_meet','Code Battle preparation meeting invitation']]},
+ {f:'comp',tab:'Code Nova',c:'#0e7490',t:'Code Nova 2024 · 3rd place',k:'Competition · Jan 2024 · Dtec × iCode Jr',d:'I gave a Grade 12 student two weeks of intensive after-school online lessons in HTML and CSS. At Code Nova 2024 she won 3rd place in the Colonel category (grades 9–13), and our grade 5–6 students competed with block-based coding.',img:[['nova_cert','Certificate of Merit: 3rd place, Code Nova 2024'],['codenova','Code Nova 2024 at Dtec']]},
+ {f:'comp',tab:'4x4 in Schools',c:'#c2410c',t:'4x4 in Schools · RIT × Yas',k:'STEM competition · Grades 10 & 12 · Jan 2024 · Arduino C++',d:'Students designed, built, coded and drove a remote-controlled 4x4 vehicle at RIT Dubai: uploading the C++ code to the Arduino, wiring the sensors, automated headlights and tow bar, then racing the terrain and trailer-tow course.',img:[['yas_build','Wiring the 4x4 car electronics'],['yas_track2','The 4x4 car on the test track'],['yas_track','Driving the terrain course']]},
+ {f:'res',tab:'ICT SEN booklet',c:'#5b21b6',t:'ICT SEN booklet',k:'Inclusive resources · Level 1',d:'A picture-based ICT booklet I designed for students with special educational needs, with matching, labelling and good-practice activities.',img:[['sen1','ICT Department Level 1 Booklet cover'],['sen2','Booklet activity: computer parts'],['sen3','Booklet activity: parts of a tablet']]},
+ {f:'res',tab:'Learning apps',c:'#1d4ed8',t:'Learning apps students enjoy',k:'EdTech · Block-it and more',d:'Game-based apps turn practice into a challenge students ask for again, and tablets let every student code with MakeCode blocks.',img:[['v_tablet','Coding with MakeCode blocks on a tablet','v'],['blockit','Learning game on a classroom laptop']]},
+ {f:'res',tab:'Bulletin boards',c:'#be185d',t:'ICT bulletin boards',k:'Learning environment',d:'Boards I designed for the ICT lab and corridor, so the walls teach too: a "Welcome to the Computer Lab" board with our ICT curriculum strands, and a values board: Think, Learn, Code, Create, Be Safe, Be Respectful, Be Connected, Be Your Best.',img:[['board_welcome','Welcome to the Computer Lab bulletin board'],['board_think','Think, Learn, Code: the ICT values bulletin board']]},
+ {f:'res',tab:'Design work',c:'#047857',t:'Logos, certificates and videos',k:'Graphic design',d:'Designs for school events, such as the Innovation Month logo for the ICT Department, plus certificates, door hangers and videos. I also support other departments, for example adding objectives and timers to every PPT.',img:[['logo','Innovation Month Feb 2024 logo'],['doorhanger','Behind this door door hanger'],['support_email','Guide I sent to teachers on adding lesson objectives with Slide Master']]},
+ {f:'comm',tab:"Programmers' Day",c:'#b45309',t:"Programmers' Day",k:'School activity',d:'A whole-school celebration of coding with challenges, coding bracelets and themed lanyards and keychains.',img:[['v_progday','Programmers Day 2026 display','v'],['pday1','Coding bracelets for Programmers Day'],['pday3','Programmers Day keychains'],['pday2','Programmers Day lanyards']]},
+ {f:'comm',tab:'Gifted & talented',c:'#0e7490',t:'Gifted & talented coding club',k:'Extracurricular · Grades 9–12',d:'A 2-hour online coding course every Sunday for gifted students, going beyond the curriculum into HTML, problem solving and algorithms, plus a group to share competitions and updates.',img:[['online2','Live online coding session']]}];
+const icons={
+ trophy:'<path d="M70 30h60v40a30 30 0 0 1-60 0z" fill="#fff"/><path d="M70 40H50a20 20 0 0 0 20 25M130 40h20a20 20 0 0 1-20 25" stroke="#fff" stroke-width="7" fill="none"/><rect x="92" y="98" width="16" height="22" fill="#fff"/><rect x="74" y="118" width="52" height="12" rx="4" fill="#f2b632"/>',
+ medal:'<path d="M80 20l20 40 20-40" stroke="#fff" stroke-width="12" fill="none"/><circle cx="100" cy="88" r="34" fill="#f2b632"/><text x="100" y="101" text-anchor="middle" font-size="36" font-family="Archivo Black" fill="#fff">3</text>',
+ escalator:'<path d="M30 120h40l60-70h40" stroke="#fff" stroke-width="12" fill="none" stroke-linejoin="round"/><path d="M40 132h40l60-70h30" stroke="#f2b632" stroke-width="5" fill="none"/><circle cx="150" cy="30" r="9" fill="#fff"/><path d="M150 40v22" stroke="#fff" stroke-width="7"/>',
+ traffic:'<rect x="70" y="14" width="50" height="122" rx="14" fill="#1d2433"/><circle cx="95" cy="40" r="13" fill="#ff5a5a"/><circle cx="95" cy="75" r="13" fill="#f2b632"/><circle cx="95" cy="110" r="13" fill="#3fbf5a"/><circle cx="150" cy="60" r="8" fill="#fff"/><path d="M150 70v30l-10 25M150 100l10 25M138 82h24" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>',
+ star:'<path d="M100 18l22 46 50 6-37 34 10 50-45-25-45 25 10-50-37-34 50-6z" fill="#fff"/><text x="100" y="108" text-anchor="middle" font-size="38" font-family="Archivo Black" fill="#b8860b">5</text>',
+ chip:'<rect x="55" y="35" width="90" height="80" rx="10" fill="#fff"/><rect x="80" y="55" width="40" height="40" rx="4" fill="#c2410c"/><path d="M70 35V18M90 35V18M110 35V18M130 35V18M70 115v17M90 115v17M110 115v17M130 115v17" stroke="#fff" stroke-width="6"/>',
+ chat:'<rect x="40" y="30" width="120" height="70" rx="16" fill="#fff"/><path d="M70 100l-10 24 30-24" fill="#fff"/><path d="M62 56h76M62 74h50" stroke="#0f5f5a" stroke-width="8" stroke-linecap="round"/>'};
+const S=(v,b)=>`<svg class="sticker" viewBox="0 0 100 100" aria-hidden="true">${b}</svg>`;
+const stk=[
+ S(0,'<circle cx="50" cy="52" r="26" fill="#b14dff"/><ellipse cx="50" cy="52" rx="44" ry="11" fill="none" stroke="#ffd166" stroke-width="6" transform="rotate(-18 50 52)"/><circle cx="42" cy="44" r="6" fill="#ffb3e1" opacity=".7"/>'),
+ S(0,'<path d="M50 8 Q72 28 66 64 H34 Q28 28 50 8z" fill="#f4f6ff"/><circle cx="50" cy="38" r="9" fill="#22d3ee" stroke="#6d4aff" stroke-width="4"/><path d="M34 54 L20 72 L36 66z M66 54 L80 72 L64 66z" fill="#ff4d9d"/><path d="M42 66 Q50 92 58 66z" fill="#ffd166"/>'),
+ S(0,'<rect x="16" y="22" width="68" height="56" rx="16" fill="#6d4aff"/><circle cx="38" cy="48" r="8" fill="#8be9fd"/><circle cx="62" cy="48" r="8" fill="#8be9fd"/><path d="M38 64 Q50 72 62 64" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M50 22 V10" stroke="#6d4aff" stroke-width="4"/><circle cx="50" cy="8" r="5" fill="#ff4d9d"/><text x="50" y="96" text-anchor="middle" font-family="Space Mono" font-weight="700" font-size="14" fill="#6d4aff">AI</text>'),
+ S(0,'<path d="M50 6 L61 38 L95 38 L67 58 L78 92 L50 72 L22 92 L33 58 L5 38 L39 38z" fill="#ffd166"/><circle cx="40" cy="50" r="4" fill="#3a3226"/><circle cx="60" cy="50" r="4" fill="#3a3226"/><path d="M42 62 Q50 68 58 62" stroke="#3a3226" stroke-width="3" fill="none"/>'),
+ S(0,'<rect x="8" y="24" width="84" height="54" rx="12" fill="#0b1030"/><text x="50" y="60" text-anchor="middle" font-family="Space Mono" font-weight="700" font-size="28" fill="#8be9fd">&lt;/&gt;</text>'),
+ S(0,'<circle cx="50" cy="50" r="38" fill="url(#none)" style="fill:#22d3ee"/><path d="M20 40 Q50 30 80 44 M18 60 Q50 52 82 62" stroke="#fff" stroke-width="6" fill="none" opacity=".5"/><circle cx="70" cy="30" r="8" fill="#e0f7ff"/>'),
+ S(0,'<path d="M50 86 C10 60 12 24 34 22 C44 21 50 30 50 34 C50 30 56 21 66 22 C88 24 90 60 50 86z" fill="#ff4d9d"/><path d="M36 36 q6 -6 12 0" stroke="#fff" stroke-width="4" fill="none" opacity=".6"/>'),
+ S(0,'<circle cx="50" cy="50" r="40" fill="#1d4ed8"/><text x="50" y="58" text-anchor="middle" font-family="Space Mono" font-weight="700" font-size="22" fill="#fff">01</text><circle cx="78" cy="24" r="7" fill="#ffd166"/>')];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const cab=document.getElementById('cabinet');
+cab.innerHTML=works.map((w,i)=>`<article class="folder" data-f="${w.f}" data-tab="${esc(w.tab)}" style="--c:${w.c}"><div><h3>${esc(w.t)}</h3><div class="kind">${esc(w.k)}</div><p>${esc(w.d)}</p>${w.tt?`<a class="ev" href="https://www.tiktok.com/@nedaamakki0/video/${w.tt}">▶ Watch the project video on TikTok ↗</a>`:''}</div>${w.img?`<div class="gal">${w.img.map((m,j)=>m[2]==='v'?`<div class="vt ${j===0&&w.img.length>2?'big':''}"><video src="img/${m[0]}.mp4" poster="img/${m[0]}.jpg" autoplay muted loop playsinline preload="metadata" aria-label="${esc(m[1])}"></video></div>`:`<button class="${j===0&&w.img.length>2?'big':''}" data-src="img/${m[0]}.jpg" data-cap="${esc(m[1])}"><img src="img/${m[0]}.jpg" alt="${esc(m[1])}" loading="lazy"></button>`).join('')}</div>`:`<div class="icon"><svg viewBox="0 0 200 150" aria-hidden="true">${icons[w.ico]}</svg></div>`}${stk[i%stk.length]}</article>`).join('');
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');
+cab.addEventListener('click',e=>{const b=e.target.closest('.gal button');if(!b)return;lbi.src=b.dataset.src;lbi.alt=b.dataset.cap;lbc.textContent=b.dataset.cap;lb.classList.add('open');document.getElementById('lbx').focus()});
+const closeLb=()=>lb.classList.remove('open');
+document.getElementById('lbx').onclick=closeLb;lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+const Y='https://www.youtube.com/watch?v=';
+const play='<span class="pl"><svg width="22" height="22" viewBox="0 0 16 16"><path d="M5 3l8 5-8 5z" fill="#6d4aff"/></svg></span>';
+const vids=[
+ {id:'DOUXBDYhtsg',t:'4 Phases of Troubleshooting',d:'How to find and fix computer problems step by step, like a real IT technician.',k:'ICT · 8:34',g:'url(img/yt_trouble.jpg) center/cover',big:'fix()'},
+ {id:'0EG89eKVpjE',t:'Hexadecimal to Decimal & Binary',d:'Converting number systems the easy way, with worked examples.',k:'Computing · 20:34',g:'url(img/yt_hex.jpg) center/cover',big:'0xFF'},
+ {series:true,t:'Photopea design challenges',d:'An 8-part series where students learn photo editing and graphic design in Photopea, the free online Photoshop alternative.',k:'Design · 8 episodes',g:'url(img/yt_photopea.jpg) center/cover',big:'Ps',eps:['9WSBE9Tungw','vNd-HyKX0-Q','aJgIYB1HbZ0','05fv1rA94kw','x9qeOQ9duVs','D7FZ6jrkauU','eRFDlB3XXy8','Ow-B7cRxUd0']},
+ {id:'ukVeflH5jlY',t:'My graphic design works',d:'A showreel of my graphic design work.',k:'Graphics · 4:50',g:'url(img/yt_flyers.jpg) center/cover',big:'Aa'},
+ {id:'plcc4nfQnfE',t:'Graphic design samples',d:'A short reel of design samples.',k:'Graphics · 0:58',g:'url(img/yt_website.jpg) center/cover',big:'✦'}];
+const T='https://www.tiktok.com/@nedaamakki0/video/';
+const tks=[['7613874396037483784','🚦','Grade 9: micro:bit traffic light & crossing','1.5K views','url(img/tk_traffic.jpg) center/cover'],
+ ['7597503841105382664','💡','Grade 11: hands-on micro:bit starter kit','802 views','url(img/tk_g11.jpg) center/cover'],
+ ['7594522387194989832','🔌','Starting our micro:bit journey','700 views','url(img/tk_start.jpg) center/cover'],
+ ['7613900602225052936','🤖','An adorable robot by Grade 9 students','670 views','url(img/tk_robot.jpg) center/cover'],
+ ['7613879543081798919','⚡','Grade 10: electric escalator','659 views','url(img/tk_escalator.jpg) center/cover'],
+ ['7689168799920065800','💻','ICT activity: Programmers\' Day','649 views','url(img/tk_pday.jpg) center/cover'],
+ ['7605703767043935496','😊','Smiles after micro:bit challenges','568 views','url(img/tk_smiles.jpg) center/cover'],
+ ['7508498719323540754','🌐','Grade 9 websites in HTML & CSS','398 views','url(img/tk_html.jpg) center/cover'],
+ ['7613906315542285576','🎨','Grade 9 design project','364 views','url(img/tk_atm.jpg) center/cover'],
+ ['7701701258641427764','❤️','A teacher\'s message','225 views','url(img/tk_message.jpg) center/cover']];
+document.getElementById('tk').innerHTML=tks.map(t=>`<a href="${T+t[0]}" style="--g:${t[4]}"><span class="e" aria-hidden="true">${t[1]}</span><b>${esc(t[2])}</b><small>♪ ${esc(t[3])}</small></a>`).join('');
+document.getElementById('vgrid').innerHTML=vids.map(v=>v.series
+ ?`<div class="vcard series"><a class="vscr" href="${Y+v.eps[0]}" aria-label="Play challenge 1" style="--g:${v.g};display:grid"><b>${esc(v.k)}</b><span class="big">${esc(v.big)}</span>${play}</a><h3>${esc(v.t)}</h3><p>${esc(v.d)}</p><div class="eps">${v.eps.map((e,i)=>`<a href="${Y+e}" aria-label="Challenge ${i+1}">${i+1}</a>`).join('')}</div></div>`
+ :`<a class="vcard" href="${Y+v.id}"><div class="vscr" style="--g:${v.g}"><b>${esc(v.k.split(' · ')[0])}</b><span class="big">${esc(v.big)}</span>${play}<i>${esc(v.k.split(' · ')[1])}</i></div><h3>${esc(v.t)}</h3><p>${esc(v.d)}</p></a>`).join('');
+document.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{
+ document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===ch));
+ const f=ch.dataset.f;cab.querySelectorAll('.folder').forEach(el=>el.classList.toggle('hide',f!=='all'&&el.dataset.f!==f));}));
+
+const charms=[['Python','#3776ab'],['Scratch','#c2410c'],['HTML & CSS','#6b3fa0'],['micro:bit','#0f5f5a'],['Project-based learning','#a3173f'],['Gamification','#b8860b'],['SEN resources','#1f6fbf'],['Graphic design','#d94f8a'],['Assessment design','#2d6a4f'],['PHP & MySQL','#5b5f97'],['Robotics & Arduino','#0f5f5a'],['Photoshop & CAD','#c2410c']];
+const ring=document.getElementById('ring');
+const pos=[[4,135],[52,130],[0,195],[50,190],[6,255],[54,250],[0,315],[50,310],[6,375],[54,370],[0,435],[48,430]];
+charms.forEach(([n,c],i)=>{const d=document.createElement('button');d.className='charm';d.textContent=n;d.style.background=c;d.style.left=pos[i][0]+'%';d.style.top=pos[i][1]+'px';d.style.border='0';d.style.setProperty('--r',(i%2?-1:1)*(3+i%4)+'deg');d.style.setProperty('--l',(pos[i][1]-100)+'px');d.style.animationDelay=(-i*.4)+'s';d.style.zIndex=30-i;
+ d.addEventListener('click',()=>{d.animate([{transform:'rotate(0)'},{transform:'rotate(18deg)'},{transform:'rotate(-12deg)'},{transform:'rotate(0)'}],{duration:900,easing:'ease-out'})});ring.appendChild(d)});
+
+const bub=document.getElementById('bubble'),scene=document.getElementById('scene');let bt;
+scene.querySelectorAll('.hot,.hot-me').forEach(h=>h.addEventListener('click',()=>{bub.textContent=h.dataset.say;const r=h.getBoundingClientRect(),s=scene.getBoundingClientRect();
+ let x=r.left-s.left-80;x=Math.max(10,Math.min(x,s.width-230));bub.style.left=x+'px';bub.style.top=Math.max(10,r.top-s.top-80)+'px';bub.classList.add('show');clearTimeout(bt);bt=setTimeout(()=>bub.classList.remove('show'),4000)}));
+
+const cp=document.getElementById('compass'),menu=document.getElementById('menu');
+cp.addEventListener('click',()=>{const o=menu.classList.toggle('open');cp.setAttribute('aria-expanded',o)});
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');cp.setAttribute('aria-expanded',false)}));
+
+const NS={
+coffee:'<svg viewBox="0 0 100 100"><path d="M22 40h48v26a18 18 0 0 1-18 18H40a18 18 0 0 1-18-18z" fill="#f4f6ff"/><path d="M70 46h6a10 10 0 0 1 0 20h-6" stroke="#f4f6ff" stroke-width="7" fill="none"/><rect x="22" y="40" width="48" height="9" fill="#7a4b2a"/><path d="M30 60h32" stroke="#ff9ccf" stroke-width="4"/><path d="M40 30c-6-6 2-10-2-18M52 30c-6-6 2-10-2-18" stroke="#c4b5fd" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M46 72c-8-5-8-12-3-12 2 0 3 2 3 3 0-1 1-3 3-3 5 0 5 7-3 12z" fill="#ff4d9d"/></svg>',
+flower:'<svg viewBox="0 0 100 100"><g fill="#ff9ccf"><circle cx="50" cy="28" r="16"/><circle cx="71" cy="44" r="16"/><circle cx="63" cy="68" r="16"/><circle cx="37" cy="68" r="16"/><circle cx="29" cy="44" r="16"/></g><circle cx="50" cy="50" r="12" fill="#ffd166"/><circle cx="46" cy="47" r="3" fill="#fff" opacity=".7"/></svg>',
+daisy:'<svg viewBox="0 0 100 100"><g fill="#fff" stroke="#c4b5fd" stroke-width="2"><ellipse cx="50" cy="24" rx="9" ry="18"/><ellipse cx="50" cy="76" rx="9" ry="18"/><ellipse cx="24" cy="50" rx="18" ry="9"/><ellipse cx="76" cy="50" rx="18" ry="9"/><ellipse cx="32" cy="32" rx="9" ry="18" transform="rotate(-45 32 32)"/><ellipse cx="68" cy="68" rx="9" ry="18" transform="rotate(-45 68 68)"/><ellipse cx="68" cy="32" rx="9" ry="18" transform="rotate(45 68 32)"/><ellipse cx="32" cy="68" rx="9" ry="18" transform="rotate(45 32 68)"/></g><circle cx="50" cy="50" r="11" fill="#ffd166"/></svg>',
+butterfly:'<svg viewBox="0 0 100 100"><path d="M48 50C30 20 6 22 10 42c3 14 22 14 38 8z" fill="#8be9fd"/><path d="M52 50c18-30 42-28 38-8-3 14-22 14-38 8z" fill="#c4b5fd"/><path d="M48 52C32 60 16 74 26 82c8 6 18-8 22-28z" fill="#ff9ccf"/><path d="M52 52c16 8 32 22 22 30-8 6-18-8-22-28z" fill="#ffd166"/><rect x="47" y="34" width="6" height="40" rx="3" fill="#1a1240"/><path d="M50 36c-4-10-10-14-14-16M50 36c4-10 10-14 14-16" stroke="#1a1240" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="28" cy="38" r="4" fill="#fff" opacity=".8"/><circle cx="72" cy="38" r="4" fill="#fff" opacity=".8"/></svg>',
+bird:'<svg viewBox="0 0 100 100"><path d="M20 58c0-18 16-30 34-26 14 3 22 14 22 26 0 16-16 24-32 22-14-2-24-10-24-22z" fill="#22d3ee"/><path d="M44 50c10-16 30-18 36-12-10 2-22 10-28 20z" fill="#6d4aff"/><circle cx="66" cy="48" r="4" fill="#1a1240"/><path d="M76 52l14 4-14 4z" fill="#ffd166"/><path d="M24 64l-14 8 16 2z" fill="#0e7490"/><path d="M38 80l-2 10M48 80l-2 10" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/><path d="M28 64c8 6 20 8 30 4" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/></svg>',
+tree:'<svg viewBox="0 0 100 100"><rect x="44" y="58" width="12" height="32" rx="4" fill="#7a4b2a"/><circle cx="50" cy="38" r="26" fill="#22c55e"/><circle cx="32" cy="50" r="16" fill="#16a34a"/><circle cx="68" cy="50" r="16" fill="#15803d"/><circle cx="42" cy="28" r="8" fill="#86efac" opacity=".7"/><circle cx="58" cy="44" r="4" fill="#ff4d9d"/><circle cx="36" cy="44" r="4" fill="#ff4d9d"/><circle cx="66" cy="34" r="4" fill="#ff4d9d"/></svg>',
+leaf:'<svg viewBox="0 0 100 100"><path d="M20 84C30 40 60 20 86 16 82 48 58 78 20 84z" fill="#86efac"/><path d="M20 84C40 60 60 40 80 22" stroke="#16a34a" stroke-width="3" fill="none"/><path d="M40 62l-4-14M52 50l-2-14M62 40l4-10M44 58l12 2M56 46l12 0" stroke="#16a34a" stroke-width="2" fill="none"/></svg>',
+heart:'<svg viewBox="0 0 100 100"><path d="M50 86C10 60 12 24 34 22c10-1 16 8 16 12 0-4 6-13 16-12 22 2 24 38-16 64z" fill="#ff4d9d"/><path d="M34 34q6-6 12 0" stroke="#fff" stroke-width="4" fill="none" opacity=".6"/></svg>',
+sun:'<svg viewBox="0 0 100 100"><g stroke="#ffd166" stroke-width="6" stroke-linecap="round"><path d="M50 8v12M50 80v12M8 50h12M80 50h12M20 20l9 9M71 71l9 9M80 20l-9 9M29 71l-9 9"/></g><circle cx="50" cy="50" r="22" fill="#ffd166"/><circle cx="43" cy="47" r="3" fill="#7a4b2a"/><circle cx="57" cy="47" r="3" fill="#7a4b2a"/><path d="M42 57q8 7 16 0" stroke="#7a4b2a" stroke-width="3" fill="none"/></svg>'};
+const deco=[
+ [['code','left:28px;top:14px;rotate:-2deg','<i>//</i> fuelled by coffee &amp; curiosity'],['flower','left:44%;top:6px;width:40px;rotate:-10deg'],['butterfly','right:9%;top:6px;width:44px;rotate:12deg'],['coffee','right:18px;top:4px;width:44px;rotate:8deg']],
+ [['quote','left:24px;top:10px;rotate:-2deg','Every expert was once a beginner'],['leaf','right:22%;top:6px;width:38px;rotate:20deg'],['tree','right:18px;top:4px;width:44px']],
+ [['code','left:24px;top:14px;rotate:2deg','<i>while</i>(alive) { learn(); share(); }'],['butterfly','left:47%;top:6px;width:40px;rotate:-14deg'],['daisy','right:18%;top:6px;width:40px;rotate:-8deg'],['coffee','right:18px;top:4px;width:44px;rotate:-6deg']],
+ [['flower','left:24px;top:6px;width:40px;rotate:14deg'],['bird','left:45%;top:4px;width:44px;rotate:6deg'],['quote','right:18px;top:10px;rotate:2deg','Dream big, code bigger']],
+ [['tree','left:22px;top:4px;width:42px'],['heart','left:46%;top:8px;width:34px;rotate:-12deg'],['code','right:18px;top:14px;rotate:-2deg','<i>/*</i> bugs are just lessons in disguise <i>*/</i>']],
+ [['quote','left:22px;top:10px;rotate:-2deg','Keep going, your future self says thank you'],['code','left:52%;top:14px;rotate:3deg','print("you\'ve got this ✦")'],['butterfly','right:16%;top:6px;width:40px;rotate:-10deg'],['sun','right:18px;top:4px;width:44px']]];
+document.querySelectorAll('#pages .spread').forEach((sp,i)=>{(deco[i]||[]).forEach(([k,st,t])=>{const el=document.createElement('div');
+ if(k==='me'){el.className='nsk mesk';el.innerHTML=`<img src="img/${st}.webp" alt="" style="width:100%;display:block">`;st=t}else if(k==='code'){el.className='ncode';el.innerHTML=t}else if(k==='quote'){el.className='nquote';el.textContent=t}else{el.className='nsk';el.innerHTML=NS[k]}
+ el.setAttribute('aria-hidden','true');el.style.cssText+=st;if(k!=='me'&&(/left:(2|3|4)\d%|right:[2-9]\d\dpx|right:30%/.test(st)))el.classList.add('mid');sp.appendChild(el)})});
+const pages=document.getElementById('pages'),pn=document.getElementById('pnum'),N=pages.children.length;
+let ci=0;const cur=()=>ci;
+const show=i=>{[...pages.children].forEach((c,k)=>c.classList.toggle('on',k===i));pn.textContent=`Spread ${i+1} of ${N}`};
+const go=i=>{i=Math.max(0,Math.min(N-1,i));if(i===ci)return;const dir=i>ci?'nx':'pv';ci=i;show(i);const c=pages.children[i];c.classList.remove('nx','pv');void c.offsetWidth;c.classList.add(dir)};
+document.getElementById('prev').onclick=()=>go(ci-1);document.getElementById('next').onclick=()=>go(ci+1);
+pages.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(ci+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(ci-1)}});
+let tx=null;pages.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});pages.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)go(ci+(dx<0?1:-1));tx=null},{passive:true});
+show(0);
+
+
+/* starfield */
+const cv=document.getElementById('stars'),cx=cv.getContext('2d');let st=[],W=0,H=0;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function sz(){const d=Math.min(devicePixelRatio||1,2);W=cv.width=innerWidth*d;H=cv.height=innerHeight*d;st=Array.from({length:Math.round(innerWidth*innerHeight/5000)},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.3+.3)*d,p:Math.random()*6.28,s:Math.random()*.02+.005,c:Math.random()<.15?'#8be9fd':Math.random()<.1?'#ff9ccf':'#ffffff'}))}
+const sh={x:0,y:0,t:0};
+function frame(){cx.clearRect(0,0,W,H);for(const a of st){a.p+=a.s;cx.globalAlpha=.35+.65*Math.abs(Math.sin(a.p));cx.fillStyle=a.c;cx.beginPath();cx.arc(a.x,a.y,a.r,0,6.283);cx.fill()}
+ if(!still){if(sh.t<=0&&Math.random()<.004){sh.x=Math.random()*W;sh.y=Math.random()*H*.4;sh.t=1}
+ if(sh.t>0){cx.globalAlpha=sh.t;const g=cx.createLinearGradient(sh.x,sh.y,sh.x+120,sh.y-60);g.addColorStop(0,'#fff');g.addColorStop(1,'rgba(255,255,255,0)');cx.strokeStyle=g;cx.lineWidth=2;cx.beginPath();cx.moveTo(sh.x,sh.y);cx.lineTo(sh.x+120,sh.y-60);cx.stroke();sh.x-=14;sh.y+=7;sh.t-=.025}
+ requestAnimationFrame(frame)}}
+sz();addEventListener('resize',sz);frame();
+
+/* gentle lo-fi loop made in the browser */
+let ctx,timer,step=0,on=false;const pb=document.getElementById('pbar'),pl=document.getElementById('player'),ico=document.getElementById('playIco');
+const chords=[[261.6,329.6,392,493.9],[220,261.6,329.6,392],[174.6,220,261.6,329.6],[196,246.9,293.7,349.2]];
+function note(f,t,d,g,type){const o=ctx.createOscillator(),v=ctx.createGain(),lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1400;o.type=type;o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.05);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(lp).connect(v).connect(ctx.destination);o.start(t);o.stop(t+d+.05)}
+function tick(){const t=ctx.currentTime+.05,b=step%16,ch=chords[Math.floor(step/16)%4];
+ if(b%8===0)ch.forEach(f=>note(f/2,t,3.4,.05,'triangle'));
+ if(b%4===0)note(55*(b%8?1.5:1),t,.35,.25,'sine');
+ if(b%2===1)note(ch[(b>>1)%4]*2,t,.4,.025,'sine');
+ step++;pb.style.width=((step%64)/64*100)+'%'}
+document.getElementById('playBtn').addEventListener('click',async()=>{try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();on=!on;
+ if(on){timer=setInterval(tick,215)}else{clearInterval(timer)}pl.classList.toggle('on',on);
+ ico.innerHTML=on?'<path d="M4 2h3v12H4zM9 2h3v12H9z" fill="currentColor"/>':'<path d="M4 2l10 6-10 6z" fill="currentColor"/>'}catch(e){}});
+}
+</script>
+</body>
+</html>
